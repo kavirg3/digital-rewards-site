@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your card results | Digital Rewards</title>
+<meta name="description" content="Live results from your Digital Rewards loyalty card.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#03050D">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="brand/png/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="brand/png/dr-app-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css?v=202611281200">
+<link rel="stylesheet" href="v2.css?v=202611281200">
+<link rel="stylesheet" href="my-card.css?v=202611291600">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mc-page">
+
+<header class="mc-top">
+<a href="./" aria-label="Digital Rewards home"><img src="brand/dr-logo-horizontal.svg" alt="Digital Rewards" width="176" height="30" style="display:block"></a>
+<div class="mc-top-r">
+<span class="mc-live" data-mc-live hidden><i></i><span data-mc-updated>Live</span></span>
+<button type="button" class="mc-refresh" data-mc-refresh hidden aria-label="Refresh the numbers">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+<span>Refresh</span></button>
+</div>
+</header>
+
+<main id="main" class="mc-main" aria-live="polite">
+<div data-mc-state="loading" class="mc-msg">
+<div class="mc-spin" aria-hidden="true"></div>
+<p>Loading your numbers…</p>
+</div>
+<div data-mc-state="error" class="mc-msg" hidden>
+<h1>We couldn't open your dashboard.</h1>
+<p data-mc-error>This link isn't working. Ask Digital Rewards for a new one.</p>
+<a class="cta" data-mc-wa href="#">WhatsApp us</a>
+</div>
+<div data-mc-root hidden></div>
+</main>
+
+<footer class="mc-foot">
+<p>Numbers come straight from your loyalty card and refresh every 10 minutes. Google numbers are checked by our team each month.</p>
+<p>Questions? <a data-mc-wa href="#">WhatsApp Digital Rewards</a>. Please keep this link private: anyone with it can see this page.</p>
+</footer>
+</div>
+<script src="config.js?v=202611291600"></script>
+<script src="my-card.js?v=202611291600"></script>
+</body>
+</html>

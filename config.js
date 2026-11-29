@@ -15,6 +15,8 @@ window.DR_CONFIG = {
   referrerEndpoint: "https://sentiv-proxy-production.up.railway.app/api/rewards/referrer",
   // Where the client card setup form (card-setup.html) posts its answers, logo and photo.
   cardBriefEndpoint: "https://sentiv-proxy-production.up.railway.app/api/rewards/card-brief",
+  // Where a client's private live dashboard (my-card.html) reads its numbers.
+  clientDashEndpoint: "https://sentiv-proxy-production.up.railway.app/api/rewards/dash",
   // Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX"
   ga4: "G-V5GFM1ZWYL",
   // Meta Pixel ID, e.g. "123456789012345"
