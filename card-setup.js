@@ -15,6 +15,31 @@
   if (C.whatsapp) $$("[data-wa-link]").forEach(function (a) { a.href = "https://wa.me/" + C.whatsapp; });
 
   var STEPS = 6, step = 1;
+
+  // ---- staff rows (v363): name + email per person who will scan ----
+  var rowsBox = $("[data-staff-rows]");
+  function staffRows() { return $$(".cs-srow", rowsBox); }
+  function staffFix() {
+    var r = staffRows();
+    r.forEach(function (x) { x.querySelector("button").classList.toggle("off", r.length === 1); });
+    $("[data-staff-add]").hidden = r.length >= 20;
+  }
+  function addStaff(focus) {
+    var n = staffRows().length + 1, d = document.createElement("div");
+    d.className = "cs-srow";
+    d.innerHTML = '<input type="text" data-s="name" autocomplete="off" maxlength="80" placeholder="Name" aria-label="Person ' + n + ' name">' +
+      '<input type="email" data-s="email" autocomplete="off" maxlength="120" placeholder="Email" aria-label="Person ' + n + ' email">' +
+      '<button type="button" aria-label="Take this person off">&times;</button>';
+    d.querySelector("button").addEventListener("click", function () { if (staffRows().length > 1) { rowsBox.removeChild(d); staffFix(); } });
+    rowsBox.appendChild(d); staffFix();
+    if (focus) d.querySelector("input").focus();
+  }
+  $("[data-staff-add]").addEventListener("click", function () { addStaff(true); });
+  addStaff(false);
+  function staffList() {
+    return staffRows().map(function (r) { return { name: r.querySelector('[data-s="name"]').value.trim(), email: r.querySelector('[data-s="email"]').value.trim() }; })
+      .filter(function (x) { return x.name || x.email; });
+  }
   var img = { logo: "", cover: "" };
   var errBox = $("[data-cs-error]");
   function err(t) { errBox.textContent = t || ""; errBox.hidden = !t; }
@@ -40,6 +65,11 @@
       if (!/^[+0-9 ()-]{9,16}$/.test(val("whatsapp")) || val("whatsapp").replace(/\D/g, "").length < 9) return ["whatsapp", "Please enter your WhatsApp number, e.g. 082 123 4567."];
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email"))) return ["email", "Please enter a valid email address."];
       if (!val("type")) return ["type", "Please choose your type of business."];
+      var sl = staffList();
+      for (var i = 0; i < sl.length; i++) {
+        if (sl[i].name.length < 2) return ["", "Please add a name for each person who will scan, or clear the empty row."];
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(sl[i].email)) return ["", "Please enter a valid email for " + sl[i].name + ". It's how they log in."];
+      }
     }
     if (n === 2 && !img.logo) return ["", "Please add your logo. A photo of it is fine if you don't have the file."];
     if (n === 3) {
@@ -180,7 +210,7 @@
     var body = {
       d: dealId, page: location.pathname, website: val("website"),
       business: val("business"), contact: val("contact"), whatsapp: val("whatsapp"), email: val("email"), type: val("type"),
-      branches: val("branches"), staff: val("staff"),
+      branches: val("branches"), staff: Math.max(1, staffList().length), staffList: staffList(),
       logo: img.logo, cover: img.cover, colorBg: form.colorBg.value, colorText: form.colorText.value,
       cardType: val("cardType"), earnOn: val("earnOn"), earnSpend: val("earnSpend"), minSpend: val("minSpend"), reward: val("reward"), rewardAt: val("rewardAt"),
       pointsPer10: val("pointsPer10"), pointsAt: val("pointsAt"), pointsReward: val("pointsReward"),

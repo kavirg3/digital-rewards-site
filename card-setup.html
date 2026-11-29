@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="styles.css?v=202611281200">
 <link rel="stylesheet" href="v2.css?v=202611281200">
-<link rel="stylesheet" href="card-setup.css?v=202611290900">
+<link rel="stylesheet" href="card-setup.css?v=202611291400">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -81,7 +81,12 @@
 </div></fieldset>
 <div class="pass-two">
 <div class="pf"><label for="c-branches">How many branches?</label><input id="c-branches" name="branches" type="number" min="1" max="500" value="1" inputmode="numeric"></div>
-<div class="pf"><label for="c-staff">Staff who will scan cards</label><input id="c-staff" name="staff" type="number" min="1" max="500" value="1" inputmode="numeric"></div>
+</div>
+<div class="cs-staff">
+<span class="cs-lab">Who will scan cards at the till?</span>
+<p class="cs-note">Each person gets their own login by email. Add yourself too if you'll be scanning. You can skip this and add people later.</p>
+<div class="cs-staff-rows" data-staff-rows></div>
+<button type="button" class="cs-add" data-staff-add>+ Add another person</button>
 </div>
 </fieldset>
 
@@ -286,6 +291,6 @@
 <footer class="cs-foot">© 2026 Digital Rewards · <a href="privacy">Privacy policy</a> · Questions? <a data-wa-link href="https://wa.me/27732532235">WhatsApp us</a></footer>
 </div>
 <script src="config.js?v=202611290900"></script>
-<script src="card-setup.js?v=202611290900"></script>
+<script src="card-setup.js?v=202611291400"></script>
 </body>
 </html>
