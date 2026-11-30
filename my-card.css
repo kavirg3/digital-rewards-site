@@ -193,3 +193,7 @@
   .mc-meter{background:#ececf2!important}
   .mc-hc{background-color:#f1f1f5}
 }
+
+/* 30 Nov 2026 · monthly check-in link */
+.mc-ck{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-color:rgba(158,139,255,.45)}
+.mc-ck-t{flex:1;min-width:220px;display:flex;flex-direction:column;gap:4px}

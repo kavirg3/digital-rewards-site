@@ -323,8 +323,20 @@
     }
     // 8 · Ask for a campaign
     if (d.goals && d.goals.length) askC = askBox(d);
+    // 11 · Monthly check-in (30 Nov 2026) — the form lives on my-month with the same key
+    var ck = d.checkin, ckC = null;
+    if (ck && ck.month) {
+      var ckMon = ymLabel(ck.month).split(" ")[0];
+      ckC = h("section", { cls: "glass mc-card mc-ck mc-noprint", "data-mc-checkin": "" },
+        h("div", { cls: "mc-ck-t" }, h("h2", { text: "Monthly check-in · " + ckMon }),
+          h("p", { cls: "mc-sub", text: ck.answeredAt ? "Sent ✓ on " + new Date(ck.answeredAt).toLocaleDateString("en-ZA", { day: "numeric", month: "long" }) + ". You can still change your answers."
+            : ck.toApprove ? ck.toApprove + (ck.toApprove === 1 ? " plan needs" : " plans need") + " your OK, plus a few quick questions about specials, hours, staff and photos."
+            : "A few quick questions about specials, hours, staff and photos." })),
+        h("a", { cls: ck.answeredAt ? "mc-btn" : "cta mc-send", href: "my-month#d=" + encodeURIComponent(deal) + "&k=" + key, text: ck.answeredAt ? "Change my answers" : "Open the check-in →" }));
+    }
 
     rows(grid, [
+      { cards: [ckC] },
       { cards: [workC, askC] },
       { cards: [prC, bmC] },
       { cards: [c1, c2], split: ["mc-s8", "mc-s4"] },

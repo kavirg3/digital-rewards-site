@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monthly check-in | Digital Rewards</title>
+<meta name="description" content="Your monthly check-in with Digital Rewards.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#03050D">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="brand/png/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="brand/png/dr-app-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css?v=202611281200">
+<link rel="stylesheet" href="v2.css?v=202611281200">
+<link rel="stylesheet" href="my-card.css?v=202611301800">
+<link rel="stylesheet" href="my-month.css?v=202611301800">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mc-page">
+
+<header class="mc-top">
+<a href="./" aria-label="Digital Rewards home"><img src="brand/dr-logo-horizontal.svg" alt="Digital Rewards" width="176" height="30" style="display:block"></a>
+<div class="mc-top-r"><a class="mc-refresh" data-mm-dash href="#" hidden>Your results ↗</a></div>
+</header>
+
+<main id="main" class="mc-main mm-main" aria-live="polite">
+<div data-mm-state="loading" class="mc-msg">
+<div class="mc-spin" aria-hidden="true"></div>
+<p>Opening your check-in…</p>
+</div>
+<div data-mm-state="error" class="mc-msg" hidden>
+<h1>We couldn't open your check-in.</h1>
+<p data-mm-error>This link isn't working. Ask Digital Rewards for a new one.</p>
+<a class="cta" data-mc-wa href="#">WhatsApp us</a>
+</div>
+<div data-mm-state="done" class="mc-msg" hidden>
+<div class="mm-tick" aria-hidden="true">✓</div>
+<h1>Thank you!</h1>
+<p data-mm-donemsg>We have your answers. We'll WhatsApp you if anything needs a chat.</p>
+<button type="button" class="mc-btn" data-mm-again>Change my answers</button>
+</div>
+<form data-mm-root hidden novalidate></form>
+</main>
+
+<footer class="mc-foot">
+<p>Takes about 3 minutes. You can come back and change your answers any time this month.</p>
+<p>Questions? <a data-mc-wa href="#">WhatsApp Digital Rewards</a>. Please keep this link private.</p>
+</footer>
+</div>
+<script src="config.js?v=202611291600"></script>
+<script src="my-month.js?v=202611301800"></script>
+</body>
+</html>
