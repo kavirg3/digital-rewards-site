@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="styles.css?v=202611281200">
 <link rel="stylesheet" href="v2.css?v=202611281200">
-<link rel="stylesheet" href="my-card.css?v=202611291600">
+<link rel="stylesheet" href="my-card.css?v=202611301200">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,6 +26,9 @@
 <a href="./" aria-label="Digital Rewards home"><img src="brand/dr-logo-horizontal.svg" alt="Digital Rewards" width="176" height="30" style="display:block"></a>
 <div class="mc-top-r">
 <span class="mc-live" data-mc-live hidden><i></i><span data-mc-updated>Live</span></span>
+<button type="button" class="mc-refresh" data-mc-pdf hidden aria-label="Download as PDF">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+<span>PDF</span></button>
 <button type="button" class="mc-refresh" data-mc-refresh hidden aria-label="Refresh the numbers">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
 <span>Refresh</span></button>
@@ -33,6 +36,7 @@
 </header>
 
 <main id="main" class="mc-main" aria-live="polite">
+<p class="mc-printonly mc-printhead" data-mc-printdate></p>
 <div data-mc-state="loading" class="mc-msg">
 <div class="mc-spin" aria-hidden="true"></div>
 <p>Loading your numbers…</p>
@@ -51,6 +55,6 @@
 </footer>
 </div>
 <script src="config.js?v=202611291600"></script>
-<script src="my-card.js?v=202611291600"></script>
+<script src="my-card.js?v=202611301200"></script>
 </body>
 </html>

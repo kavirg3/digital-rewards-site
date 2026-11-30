@@ -1,6 +1,6 @@
-/* Client live dashboard (29 Nov 2026). The link is my-card#d=<deal id>&k=<key>; the key never
-   leaves the hash, so it stays out of server logs. Every value from the server is set with
-   textContent — customer names are typed by the public and are never parsed as HTML. */
+/* Client live dashboard (29 Nov 2026; 10 more parts 30 Nov 2026). The link is my-card#d=<deal id>&k=<key>;
+   the key never leaves the hash, so it stays out of server logs. Every value from the server is set with
+   textContent — customer and staff names are typed by people and are never parsed as HTML. */
 (function () {
   "use strict";
   var CFG = window.DR_CONFIG || {};
@@ -35,9 +35,12 @@
   function s(tag, attrs) { var el = document.createElementNS(SVG, tag); Object.keys(attrs || {}).forEach(function (k) { el.setAttribute(k, attrs[k]); }); return el; }
   var n0 = function (n) { return Number(n || 0).toLocaleString("en-US"); };
   var rand = function (n) { return "R" + Math.round(Number(n) || 0).toLocaleString("en-US"); };
+  var pct = function (a, b) { return b ? Math.round(a / b * 100) + "%" : "—"; };
   var monthName = function (d) { return d.toLocaleString("en-ZA", { month: "long" }); };
   var now = new Date();
-  var thisMonth = monthName(now), lastMonth = monthName(new Date(now.getFullYear(), now.getMonth() - 1, 1));
+  var thisMonth = monthName(now), lastMonth = monthName(new Date(now.getFullYear(), now.getMonth() - 1, 1)), nextMonth = monthName(new Date(now.getFullYear(), now.getMonth() + 1, 1));
+  var DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  var hr = function (x) { return (x < 10 ? "0" : "") + x + ":00"; };
   var ago = function (ms) {
     if (!ms) return "";
     var d = Math.floor((Date.now() - ms) / 864e5);
@@ -51,14 +54,20 @@
     return h("span", { cls: "mc-delta" }, h("b", { cls: cls, text: (d > 0 ? "▲ " : d < 0 ? "▼ " : "") + (d > 0 ? "+" : "") + n0(d) }), " vs " + (what || lastMonth) + " (" + n0(prev) + ")");
   }
   function stat(label, value, sub, extra) {
-    return h("div", { cls: "glass mc-card mc-stat mc-s3" },
-      h("span", { cls: "mc-lab", text: label }),
-      h("span", { cls: "mc-big", text: value }),
-      sub, extra);
+    return h("div", { cls: "glass mc-card mc-stat mc-s3" }, h("span", { cls: "mc-lab", text: label }), h("span", { cls: "mc-big", text: value }), sub, extra);
   }
-  function card(cls, title, sub) {
-    var c = h("section", { cls: "glass mc-card " + cls }, h("div", null, h("h2", { text: title }), sub ? h("p", { cls: "mc-sub", text: sub }) : null));
-    return c;
+  function card(title, sub, attrs) {
+    return h("section", Object.assign({ cls: "glass mc-card" }, attrs || {}), h("div", null, h("h2", { text: title }), sub ? h("p", { cls: "mc-sub", text: sub }) : null));
+  }
+  function list(items, row) { return h("ul", { cls: "mc-list" }, items.map(row)); }
+  function bar(now, target) { return h("span", { cls: "mc-meter mc-meter-lg" }, h("i", { style: "width:" + Math.min(100, Math.max(3, Math.round((now || 0) / (target || 1) * 100))) + "%" })); }
+  // Lay out cards in rows: two in a row share it, one alone takes the full width.
+  function rows(grid, groups) {
+    groups.forEach(function (g) {
+      var cs = g.cards.filter(Boolean);
+      if (!cs.length) return;
+      cs.forEach(function (c, i) { c.classList.add(cs.length === 1 ? "mc-s12" : (g.split ? g.split[i] : "mc-s6")); grid.appendChild(c); });
+    });
   }
 
   // ---- chart: visits per day, last 30 days ----------------------------------------------
@@ -96,6 +105,61 @@
     return wrap;
   }
 
+  // ---- heat map: visits by weekday × hour -------------------------------------------------
+  function heat(hm) {
+    var from = Math.max(0, hm.from), to = Math.min(23, hm.to);
+    var max = 0; hm.grid.forEach(function (r) { r.forEach(function (n) { if (n > max) max = n; }); });
+    var cols = to - from + 1;
+    var tbl = h("div", { cls: "mc-heat", style: "grid-template-columns:42px repeat(" + cols + ",minmax(0,1fr))", role: "img", "aria-label": "Busiest: " + DAYS[hm.bestDay] + "s around " + hr(hm.bestHour) });
+    tbl.appendChild(h("span"));
+    for (var x = from; x <= to; x++) tbl.appendChild(h("span", { cls: "mc-hh", text: (x - from) % (cols > 10 ? 3 : 2) === 0 ? String(x) : "" }));
+    hm.grid.forEach(function (r, d) {
+      tbl.appendChild(h("span", { cls: "mc-hd", text: DAYS[d].slice(0, 3) }));
+      for (var x2 = from; x2 <= to; x2++) {
+        var n = r[x2], a = max ? n / max : 0;
+        tbl.appendChild(h("span", { cls: "mc-hc", title: DAYS[d] + " " + hr(x2) + ": " + n + (n === 1 ? " visit" : " visits"), style: n ? "background:rgba(158,139,255," + (0.15 + a * 0.85).toFixed(2) + ")" : "" }));
+      }
+    });
+    return tbl;
+  }
+
+  // ---- ask for a campaign ------------------------------------------------------------------
+  function askBox(d) {
+    var c = card("Ask for a campaign", "Tell us what you need. We plan it and send it to your members.", { "data-mc-ask": "" });
+    var goals = d.goals || [];
+    var picked = "";
+    var chips = h("div", { cls: "mc-chips", role: "radiogroup", "aria-label": "What is the campaign for?" });
+    goals.forEach(function (g) {
+      var b = h("button", { type: "button", cls: "mc-chip", role: "radio", "aria-checked": "false", text: g });
+      b.addEventListener("click", function () { picked = g; chips.querySelectorAll(".mc-chip").forEach(function (x) { x.setAttribute("aria-checked", x === b ? "true" : "false"); }); });
+      chips.appendChild(b);
+    });
+    var note = h("textarea", { cls: "mc-note", rows: "3", maxlength: "500", placeholder: "Anything we should know? e.g. Tuesdays are quiet, new winter menu from 1 June…", "aria-label": "Notes for the campaign" });
+    var msg = h("p", { cls: "mc-sub", "aria-live": "polite" });
+    var send = h("button", { type: "button", cls: "cta mc-send", text: "Send request" });
+    send.addEventListener("click", function () {
+      if (!picked) { msg.textContent = "Pick what the campaign is for."; return; }
+      send.disabled = true; msg.textContent = "Sending…";
+      fetch(API + "/" + encodeURIComponent(deal) + "/" + key + "/request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ goal: picked, note: note.value }), referrerPolicy: "no-referrer" })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || "Couldn't send that. Please WhatsApp us."); return j; }); })
+        .then(function (j) { note.value = ""; msg.textContent = "Sent ✓ We'll WhatsApp you with a plan."; reqList(j.requests || []); })
+        .catch(function (e) { msg.textContent = e.message; })
+        .then(function () { send.disabled = false; });
+    });
+    var reqWrap = h("div");
+    function reqList(rs) {
+      reqWrap.textContent = "";
+      if (!rs.length) return;
+      reqWrap.appendChild(h("span", { cls: "mc-lab", text: "Your requests" }));
+      reqWrap.appendChild(list(rs, function (r) {
+        return h("li", null, h("span", { cls: "mc-dot" + (r.status === "done" ? "" : " wait") }), h("span", { cls: "nm", text: r.goal }), h("span", { cls: "v", text: (r.status === "done" ? "Done ✓" : "We're on it") + " · " + new Date(r.at).toLocaleDateString("en-ZA", { day: "numeric", month: "short" }) }));
+      }));
+    }
+    reqList(d.requests || []);
+    c.appendChild(chips); c.appendChild(note); c.appendChild(h("div", { cls: "mc-row" }, send, msg)); c.appendChild(reqWrap);
+    return c;
+  }
+
   // ---- the page --------------------------------------------------------------------------
   function render(d) {
     var root = $("[data-mc-root]");
@@ -107,36 +171,56 @@
         h("p", { text: d.ready ? "How your card is doing in " + thisMonth + ", compared with " + lastMonth + "." : "Your card is being set up. Your numbers show here as soon as it's live." }))));
     var grid = h("div", { cls: "mc-grid" });
     root.appendChild(grid);
+    var v = d.visits || null, au = d.automations || [];
 
     if (d.ready) {
-      var m = d.members || {}, v = d.visits || null, rw = d.rewards || {}, ps = d.pushes || null;
+      var m = d.members || {}, rw = d.rewards || {}, ps = d.pushes || null;
       grid.appendChild(stat("Card members", n0(m.total), h("span", { cls: "mc-delta" }, h("b", { cls: m.thisMonth ? "mc-up" : "mc-flat", text: "+" + n0(m.thisMonth) }), " joined in " + thisMonth + " (" + n0(m.lastMonth) + " in " + lastMonth + ")")));
       grid.appendChild(stat("Visits in " + thisMonth, v ? n0(v.thisMonth) : "—", v ? delta(v.thisMonth, v.lastMonth) : h("span", { cls: "mc-delta", text: "Visit history isn't available right now" })));
       grid.appendChild(stat("Came back after a message", ps ? n0(ps.cameBack) : "—", h("span", { cls: "mc-delta", text: ps ? "Last 30 days, from " + n0(ps.sent) + " messages sent" : "No messages sent yet" })));
       grid.appendChild(stat("Rewards claimed", rw.claimedThisMonth == null ? "—" : n0(rw.claimedThisMonth), rw.claimedThisMonth == null ? null : delta(rw.claimedThisMonth, rw.claimedLastMonth),
         rw.waiting ? h("span", { cls: "mc-delta", text: n0(rw.waiting) + (rw.waiting === 1 ? " reward is" : " rewards are") + " waiting to be claimed" }) : null));
 
-      // Money band
+      // Money band + 1 · return on the fee
       var mo = d.money || {};
       if (mo.thisMonth || mo.lastMonth) {
         var cur = mo.thisMonth || { amount: 0, basis: (mo.lastMonth || {}).basis };
         var t = cur.basis === "recorded"
           ? "Spent by members on return visits in " + thisMonth + ", as recorded at your till."
           : "From members coming back in " + thisMonth + ": " + n0(v && v.repeatThisMonth) + " repeat visits × " + rand(mo.avgSpend) + " average spend.";
-        grid.appendChild(h("section", { cls: "glass mc-card mc-money mc-s12" },
+        var roi = d.roi && d.roi.thisMonth != null ? d.roi : null;
+        grid.appendChild(h("section", { cls: "glass mc-card mc-money mc-s12", "data-mc-money": "" },
           h("span", { cls: "mc-big", text: (cur.basis === "estimate" ? "≈ " : "") + rand(cur.amount) }),
           h("div", { cls: "mc-money-t" }, h("span", { cls: "mc-lab", text: "Money from members coming back" }), h("p", { text: t }),
-            mo.lastMonth ? h("p", { cls: "mc-sub", text: lastMonth + ": " + (mo.lastMonth.basis === "estimate" ? "≈ " : "") + rand(mo.lastMonth.amount) }) : null)));
+            mo.lastMonth ? h("p", { cls: "mc-sub", text: lastMonth + ": " + (mo.lastMonth.basis === "estimate" ? "≈ " : "") + rand(mo.lastMonth.amount) }) : null),
+          roi ? h("div", { cls: "mc-roi", "data-mc-roi": "" }, h("span", { cls: "mc-roi-n", text: roi.thisMonth.toFixed(1) + "×" }),
+            h("span", { cls: "mc-sub", text: "your " + rand(roi.fee) + " monthly fee" + (roi.lastMonth != null ? " (" + roi.lastMonth.toFixed(1) + "× in " + lastMonth + ")" : "") })) : null));
       }
+    }
 
-      // Visits chart
-      if (d.daily) {
-        var c1 = card("mc-s8", "Visits per day", "Last 30 days. One visit = one card scanned.");
-        c1.appendChild(chart(d.daily));
-        grid.appendChild(c1);
-      }
-      // Where members came from
-      var c2 = card(d.daily ? "mc-s4" : "mc-s6", "Where members joined from", "All time, with " + thisMonth + " in brackets.");
+    // 3 · The 90-day promise
+    var pr = d.promise, prC = null;
+    if (pr) {
+      var over = Date.now() > pr.end;
+      prC = card("Our 90-day promise", pr.met ? "Promise met ✓ Thank you for growing with us." : over ? "We keep working for you, free of charge, until we hit it." : n0(pr.daysLeft) + " days left.", { "data-mc-promise": "" });
+      if (pr.members) prC.appendChild(h("div", { cls: "mc-goal" }, h("div", { cls: "mc-goal-t" }, h("span", { text: "Card members" }), h("b", { text: (pr.members.now == null ? "—" : n0(pr.members.now)) + " of " + n0(pr.members.target) })), bar(pr.members.now, pr.members.target)));
+      if (pr.reviews) prC.appendChild(h("div", { cls: "mc-goal" }, h("div", { cls: "mc-goal-t" }, h("span", { text: "New Google reviews" }), h("b", { text: n0(pr.reviews.now) + " of " + n0(pr.reviews.target) })), bar(pr.reviews.now, pr.reviews.target)));
+    }
+    // 9 · Compared with other businesses
+    var bm = d.benchmark, bmC = null;
+    if (bm) {
+      var who = bm.group ? bm.group.replace(/s?$/, "s") : "businesses on Digital Rewards";
+      bmC = card("Compared with similar businesses", "Members who visited in the last 30 days.", { "data-mc-bench": "" });
+      bmC.appendChild(h("div", { cls: "mc-bench" },
+        h("div", null, h("span", { cls: "mc-big", text: bm.rate + "%" }), h("span", { cls: "mc-sub", text: "yours" })),
+        h("div", null, h("span", { cls: "mc-big mc-dim", text: bm.avg + "%" }), h("span", { cls: "mc-sub", text: "average of " + n0(bm.peers) + " " + who }))));
+      bmC.appendChild(h("p", { cls: "mc-band mc-band-" + bm.band, text: bm.band === "top" ? "You're in the top third. Great work." : bm.band === "middle" ? "You're in the middle third. More scanning at the till and a monthly offer will lift you." : "You're in the bottom third. Let's talk about a campaign to bring members back." }));
+    }
+
+    var c1 = null, c2 = null, heatC = null, funC = null, c3 = null, c4 = null, c5 = null, staffC = null, bdC = null, c6 = null, workC = null, askC = null;
+    if (d.ready) {
+      if (d.daily) { c1 = card("Visits per day", "Last 30 days. One visit = one card scanned."); c1.appendChild(chart(d.daily)); }
+      c2 = card("Where members joined from", "All time, with " + thisMonth + " in brackets.");
       var src = d.sources || [];
       if (!src.length) c2.appendChild(h("p", { cls: "mc-empty", text: "No members yet." }));
       else {
@@ -145,51 +229,72 @@
           return h("li", null, h("span", { cls: "nm", text: x.name }), h("span", { cls: "mc-meter" }, h("i", { style: "width:" + Math.max(4, Math.round(x.total / mx * 100)) + "%" })), h("span", { cls: "v", text: n0(x.total) + (x.thisMonth ? " (+" + n0(x.thisMonth) + ")" : "") }));
         })));
       }
-      grid.appendChild(c2);
-
-      // Messages we send for you
-      var c3 = card("mc-s6", "Messages that bring them back", "Sent to customers' phones automatically. Last 30 days.");
-      var au = d.automations || [];
+      // 4 · Busiest times
+      if (d.heat) {
+        heatC = card("Your busiest times", "Visits by day and hour, last 60 days.", { "data-mc-heat": "" });
+        heatC.appendChild(heat(d.heat));
+        heatC.appendChild(h("p", { cls: "mc-sub", text: "Busiest: " + DAYS[d.heat.bestDay] + "s around " + hr(d.heat.bestHour) + ". Quietest: " + DAYS[d.heat.quietDay] + "s, a good day for a members-only offer." }));
+      }
+      // 6 · Sign-up funnel
+      if (d.funnel) {
+        var f = d.funnel.thisMonth || { opened: 0, filled: 0, added: 0 };
+        funC = card("How sign-ups are going", thisMonth + ". From seeing your QR code to having the card on their phone.", { "data-mc-funnel": "" });
+        funC.appendChild(h("ol", { cls: "mc-funnel" },
+          h("li", null, h("b", { text: n0(f.opened) }), h("span", { text: "opened the join page" })),
+          h("li", null, h("b", { text: n0(f.filled) }), h("span", { text: "signed up" }), h("em", { text: pct(f.filled, f.opened) })),
+          h("li", null, h("b", { text: n0(f.added) }), h("span", { text: "added it to their phone" }), h("em", { text: pct(f.added, f.filled) }))));
+        var tip = !f.opened ? "Nobody opened the join page yet this month. Make sure the QR stand is on the counter where people pay."
+          : f.filled / f.opened < 0.4 ? "Many open the page but don't sign up. Staff saying “scan this for a free stamp” makes a big difference."
+          : "Good sign-up rate. Keep the QR code visible and keep asking.";
+        funC.appendChild(h("p", { cls: "mc-sub", text: tip + (d.funnel.lastMonth ? " " + lastMonth + ": " + n0(d.funnel.lastMonth.added) + " added." : "") }));
+      }
+      c3 = card("Messages that bring them back", "Sent to customers' phones automatically. Last 30 days.");
       if (!au.length) c3.appendChild(h("p", { cls: "mc-empty", text: "No automatic messages switched on yet." }));
-      else c3.appendChild(h("ul", { cls: "mc-list" }, au.map(function (x) {
-        return h("li", null, h("span", { cls: "mc-dot" + (x.on ? "" : " off"), title: x.on ? "On" : "Off" }), h("span", { cls: "nm", text: x.title }), h("span", { cls: "v", text: x.sent == null ? (x.on ? "On" : "Off") : n0(x.sent) + " sent" }));
-      })));
+      else c3.appendChild(list(au, function (x) { return h("li", null, h("span", { cls: "mc-dot" + (x.on ? "" : " off"), title: x.on ? "On" : "Off" }), h("span", { cls: "nm", text: x.title }), h("span", { cls: "v", text: x.sent == null ? (x.on ? "On" : "Off") : n0(x.sent) + " sent" })); }));
       var cp = d.campaigns || [];
       if (cp.length) {
         c3.appendChild(h("span", { cls: "mc-lab", text: "Special offers sent" }));
-        c3.appendChild(h("ul", { cls: "mc-list" }, cp.map(function (x) {
-          return h("li", { cls: "mc-camp" }, h("span", { cls: "msg", text: "“" + x.message + "”" }), h("span", { cls: "meta", text: new Date(x.at).toLocaleDateString("en-ZA", { day: "numeric", month: "long" }) + " · sent to " + n0(x.sent) }));
-        })));
+        c3.appendChild(h("ul", { cls: "mc-list" }, cp.map(function (x) { return h("li", { cls: "mc-camp" }, h("span", { cls: "msg", text: "“" + x.message + "”" }), h("span", { cls: "meta", text: new Date(x.at).toLocaleDateString("en-ZA", { day: "numeric", month: "long" }) + " · sent to " + n0(x.sent) })); })));
       }
-      grid.appendChild(c3);
-
-      // Best customers
-      var c4 = card("mc-s6", "Your best customers", "Most visits since they joined.");
+      c4 = card("Your best customers", "Most visits since they joined.");
       var rg = d.regulars || [];
       if (!rg.length) c4.appendChild(h("p", { cls: "mc-empty", text: "Your regulars show here after their first visits." }));
-      else c4.appendChild(h("ul", { cls: "mc-list" }, rg.map(function (x, i) {
+      else c4.appendChild(list(rg, function (x, i) {
         var c = x.visits ? n0(x.visits) + (x.visits === 1 ? " visit" : " visits") : n0(x.stamps) + (x.stamps === 1 ? " stamp" : " stamps");
         return h("li", null, h("span", { cls: "rk", text: String(i + 1) }), h("span", { cls: "nm", text: x.name }), h("span", { cls: "v", text: c + (x.last ? " · " + ago(x.last) : "") }));
-      })));
-      grid.appendChild(c4);
-
-      // Gone quiet
+      }));
       var q = d.quiet || { count: 0, list: [] };
-      var c5 = card("mc-s6", "Gone quiet", "Members with no visit in the last 30 days.");
+      c5 = card("Gone quiet", "Members with no visit in the last 30 days.");
       c5.appendChild(h("div", { cls: "mc-quiet-n" }, h("span", { cls: "mc-big", text: n0(q.count) }), h("span", { cls: "mc-sub", text: q.count === 1 ? "member" : "members" })));
-      if (q.list && q.list.length) c5.appendChild(h("ul", { cls: "mc-list" }, q.list.map(function (x) {
-        return h("li", null, h("span", { cls: "nm", text: x.name }), h("span", { cls: "v", text: "last visit " + ago(x.last) }));
-      })));
+      if (q.list && q.list.length) c5.appendChild(list(q.list, function (x) { return h("li", null, h("span", { cls: "nm", text: x.name }), h("span", { cls: "v", text: "last visit " + ago(x.last) })); }));
       var comeback = au.some(function (x) { return x.id === "comeback" && x.on; });
       c5.appendChild(h("p", { cls: "mc-sub", text: (q.neverBack ? n0(q.neverBack) + " joined over a month ago and haven't had a first visit yet. " : "") +
         (comeback ? "Your “We miss you” message is on, so they get a nudge automatically." : q.count ? "Ask us to switch on a “We miss you” message to win them back." : "Nobody has drifted away. Great.") }));
-      grid.appendChild(c5);
+      // 5 · Scans per staff member
+      if (d.staff && d.staff.length) {
+        staffC = card("Scans by your staff", "Cards scanned in " + thisMonth + " (" + lastMonth + " in brackets).", { "data-mc-staff": "" });
+        var top = Math.max(1, Math.max.apply(null, d.staff.map(function (x) { return x.thisMonth; })));
+        staffC.appendChild(h("ul", { cls: "mc-list mc-src" }, d.staff.map(function (x) {
+          return h("li", null, h("span", { cls: "nm", text: x.name }), h("span", { cls: "mc-meter" }, h("i", { style: "width:" + Math.max(x.thisMonth ? 4 : 0, Math.round(x.thisMonth / top * 100)) + "%" })),
+            h("span", { cls: "v" + (x.thisMonth ? "" : " mc-warn"), text: n0(x.thisMonth) + " (" + n0(x.lastMonth) + ")" }));
+        })));
+        var idle = d.staff.filter(function (x) { return !x.thisMonth && x.name !== "Not linked to a staff login"; });
+        staffC.appendChild(h("p", { cls: "mc-sub", text: idle.length ? idle.map(function (x) { return x.name; }).join(", ") + (idle.length === 1 ? " hasn't" : " haven't") + " scanned a card this month. A quick reminder at the next team meeting helps." : "Everyone is scanning. A card that isn't scanned is a customer who doesn't come back." }));
+      }
+      // 7 · Birthdays this week
+      if (d.birthdaysKnown) {
+        bdC = card("Birthdays this week", "Say happy birthday when they come in.", { "data-mc-bday": "" });
+        var bd = d.birthdays || [];
+        if (!bd.length) bdC.appendChild(h("p", { cls: "mc-empty", text: "No member birthdays in the next 7 days." }));
+        else bdC.appendChild(list(bd, function (x) { return h("li", null, h("span", { cls: "rk", text: "🎂" }), h("span", { cls: "nm", text: x.name }), h("span", { cls: "v" + (x.inDays === 0 ? " mc-today" : ""), text: x.inDays === 0 ? "Today" : x.inDays === 1 ? "Tomorrow" : x.date })); }));
+        if (!au.some(function (x) { return x.id === "birthday" && x.on; })) bdC.appendChild(h("p", { cls: "mc-sub", text: "Ask us to switch on an automatic birthday treat." }));
+      }
     }
 
     // Google
     var g = d.google;
     if (g) {
-      var c6 = card(d.ready ? "mc-s6" : "mc-s12", "Your Google profile", g.now ? "Checked by our team for " + ymLabel(g.now.m) + "." : "Where you started.");
+      c6 = card("Your Google profile", g.now ? "Checked by our team for " + ymLabel(g.now.m) + "." : "Where you started.");
       var bx = h("div", { cls: "mc-g" });
       var tile = function (k, nowV, wasV, fmt) {
         if (nowV == null && wasV == null) return;
@@ -203,25 +308,47 @@
       tile("Google Maps position", nw.rank, b.rank, function (x) { return "#" + n0(x); });
       tile("Calls from Google", nw.calls, b.calls, function (x) { return n0(x) + "/mo"; });
       c6.appendChild(bx);
-      grid.appendChild(c6);
     }
+
+    // 2 · What we did this month + next month's plan
+    var w = d.work || {}, done = (w.auto || []).concat(w.extra || []);
+    if (done.length || (w.plan || []).length) {
+      workC = card("What we did for you in " + thisMonth, null, { "data-mc-work": "" });
+      if (done.length) workC.appendChild(h("ul", { cls: "mc-ticks" }, done.map(function (x) { return h("li", { text: x }); })));
+      else workC.appendChild(h("p", { cls: "mc-empty", text: "This month's work shows here as it happens." }));
+      if ((w.plan || []).length) {
+        workC.appendChild(h("span", { cls: "mc-lab", text: "Planned for " + nextMonth }));
+        workC.appendChild(h("ul", { cls: "mc-plan" }, w.plan.map(function (x) { return h("li", { text: x }); })));
+      }
+    }
+    // 8 · Ask for a campaign
+    if (d.goals && d.goals.length) askC = askBox(d);
+
+    rows(grid, [
+      { cards: [workC, askC] },
+      { cards: [prC, bmC] },
+      { cards: [c1, c2], split: ["mc-s8", "mc-s4"] },
+      { cards: [heatC, funC], split: ["mc-s7", "mc-s5"] },
+      { cards: [c3, c4] },
+      { cards: [c5, staffC] },
+      { cards: [bdC, c6] },
+    ]);
 
     // Share your card
     if (d.ready && d.card && (d.card.qrLink || d.card.installLink)) {
-      var c7 = h("section", { cls: "glass mc-card mc-share " + (g ? "mc-s12" : "mc-s6") },
+      grid.appendChild(h("section", { cls: "glass mc-card mc-share mc-s12 mc-noprint" },
         d.card.qrLink ? h("img", { src: d.card.qrLink, alt: "QR code to join " + (d.card.name || "your card"), width: 112, height: 112, loading: "lazy" }) : null,
         h("div", { cls: "mc-share-t" }, h("h2", { text: "Get more members" }),
           h("p", { text: "Print this QR code for the till, or send the link to customers on WhatsApp." }),
           h("div", { cls: "mc-btns" },
             d.card.installLink ? h("a", { cls: "mc-btn", href: d.card.installLink, target: "_blank", rel: "noopener", text: "Open the join link ↗" }) : null,
             d.card.installLink ? (function () { var b2 = h("button", { cls: "mc-btn", type: "button", text: "Copy link" }); b2.addEventListener("click", function () { try { navigator.clipboard.writeText(d.card.installLink).then(function () { b2.textContent = "Copied ✓"; }); } catch (e) { /* old browser */ } }); return b2; })() : null,
-            d.card.qrLink ? h("a", { cls: "mc-btn", href: d.card.qrLink, target: "_blank", rel: "noopener", text: "QR code ↗" }) : null)));
-      grid.appendChild(c7);
+            d.card.qrLink ? h("a", { cls: "mc-btn", href: d.card.qrLink, target: "_blank", rel: "noopener", text: "QR code ↗" }) : null))));
     }
   }
 
   // ---- load ---------------------------------------------------------------------------
-  var refreshBtn = $("[data-mc-refresh]");
+  var refreshBtn = $("[data-mc-refresh]"), pdfBtn = $("[data-mc-pdf]");
   function show(state) {
     $("[data-mc-state=loading]").hidden = state !== "loading";
     $("[data-mc-state=error]").hidden = state !== "error";
@@ -233,10 +360,14 @@
     fetch(API + "/" + encodeURIComponent(deal) + "/" + key + (fresh ? "?fresh=1" : ""), { cache: "no-store", referrerPolicy: "no-referrer" })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || "Couldn't load your numbers right now. Try again in a minute."); return j; }); })
       .then(function (d) {
+        // Don't wipe a half-typed campaign request on the 10-minute auto refresh.
+        var typing = document.activeElement && document.activeElement.closest && document.activeElement.closest("[data-mc-ask]");
+        if (typing && !fresh) return;
         document.title = d.business + " · card results | Digital Rewards";
         render(d); show("ok");
-        $("[data-mc-live]").hidden = false; refreshBtn.hidden = false;
+        $("[data-mc-live]").hidden = false; refreshBtn.hidden = false; if (pdfBtn) pdfBtn.hidden = false;
         $("[data-mc-updated]").textContent = "Updated " + new Date(d.updatedAt || Date.now()).toLocaleTimeString("en-ZA", { hour: "2-digit", minute: "2-digit" });
+        var pd = $("[data-mc-printdate]"); if (pd) pd.textContent = "Digital Rewards · " + d.business + " · " + new Date().toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" });
       })
       .catch(function (e) {
         if (!$("[data-mc-root]").hidden) { $("[data-mc-updated]").textContent = "Couldn't refresh"; return; }
@@ -245,6 +376,8 @@
       .then(function () { if (refreshBtn) refreshBtn.disabled = false; });
   }
   if (refreshBtn) refreshBtn.addEventListener("click", function () { load(true); });
+  // 10 · Download as PDF: the browser's own "Save as PDF", with a print layout (my-card.css @media print)
+  if (pdfBtn) pdfBtn.addEventListener("click", function () { window.print(); });
   window.addEventListener("hashchange", function () { hash = new URLSearchParams(String(location.hash || "").replace(/^#/, "")); deal = hash.get("d") || ""; key = hash.get("k") || ""; show("loading"); load(false); });
   setInterval(function () { if (!document.hidden && !$("[data-mc-root]").hidden) load(false); }, 10 * 60e3);
   load(false);
