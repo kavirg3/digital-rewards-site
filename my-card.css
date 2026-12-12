@@ -159,6 +159,47 @@
   .mc-heat{gap:2px}
   .mc-hd{font-size:10px}
 }
+/* Message your members (Hub v397): send it myself | ask Digital Rewards */
+.mm-card{--c:#9E8BFF;--ring:2px;gap:16px;box-shadow:0 30px 60px -26px rgba(158,139,255,.5)}
+.mm-tabs{display:flex;gap:6px;padding:4px;border-radius:14px;background:#05070D;border:1px solid rgba(255,255,255,.08);align-self:flex-start;flex-wrap:wrap}
+.mm-tab{min-height:38px;padding:0 16px;border:0;border-radius:10px;background:transparent;color:#A9BDDF;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.mm-tab[aria-selected=true]{background:linear-gradient(180deg,#A588FC,#7C52FB);color:#070119}
+.mm-tab:focus-visible,.mm-seg:focus-visible{outline:2px solid #9E8BFF;outline-offset:2px}
+.mm-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start}
+.mm-grid[hidden],.mm-ask[hidden],.mm-pinstep[hidden],.mm-at[hidden]{display:none}
+.mm-comp{display:flex;flex-direction:column;gap:12px;min-width:0}
+.mm-tawrap{position:relative}
+.mm-ta{min-height:92px;font-size:15px;padding-bottom:26px}
+.mm-count{position:absolute;right:12px;bottom:9px;font-size:12px;color:#7F8FB0}
+.mm-at{max-width:260px;color-scheme:dark}
+.mm-when{display:inline-flex;align-self:flex-start;padding:4px;border-radius:12px;background:#05070D;border:1px solid rgba(255,255,255,.08)}
+.mm-seg{min-height:34px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:#A9BDDF;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.mm-seg[aria-checked=true]{background:rgba(91,73,224,.35);color:#fff}
+.mm-rules{margin:0;font-size:13px;color:#A9BDDF;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mm-pill{font-size:11.5px;font-weight:700;color:#C4B8FF;background:rgba(158,139,255,.14);border:1px solid rgba(158,139,255,.3);border-radius:999px;padding:2px 9px}
+.mm-go{min-height:48px}
+.mm-go[disabled]{opacity:.55;cursor:not-allowed;box-shadow:none}
+.mm-pinstep{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;background:rgba(91,73,224,.12);border:1px solid rgba(158,139,255,.35)}
+.mm-pin{width:120px;height:50px;box-sizing:border-box;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#05070D;color:#fff;font:inherit;font-size:22px;font-weight:800;letter-spacing:.4em;text-align:center}
+.mm-pin:focus{outline:2px solid #9E8BFF;outline-offset:1px}
+.mm-sent{display:flex;flex-direction:column;gap:6px}
+.mm-ph{display:flex;flex-direction:column;align-items:center;gap:10px}
+.mm-cap{text-align:center}
+.mm-ask{background:none!important;box-shadow:none!important;padding:0!important}
+.mm-ask::after{display:none}
+.mm-phone{position:relative;width:230px;height:300px;border-radius:36px;padding:14px;box-sizing:border-box;background:linear-gradient(170deg,#2a2160 0%,#121a3d 45%,#070a18 100%);box-shadow:0 0 0 8px #0b0d16,0 0 0 9px rgba(255,255,255,.14),0 40px 70px -30px rgba(124,82,251,.7);overflow:hidden;flex:none}
+.mm-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:14px;background:#000}
+.mm-time{display:flex;flex-direction:column;align-items:center;margin-top:38px;color:#fff}
+.mm-date{font-size:12.5px;font-weight:600;opacity:.85}
+.mm-clock{font-size:48px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.mm-note{margin-top:18px;border-radius:18px;padding:11px 12px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff}
+.mm-nh{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.mm-nh b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-ico{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:linear-gradient(180deg,#A588FC,#7C52FB);color:#070119;font-size:12px;font-weight:800}
+.mm-now{font-size:11px;opacity:.7}
+.mm-nb{margin:6px 0 0;font-size:13.5px;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:760px){.mm-grid{grid-template-columns:1fr}.mm-ph{order:-1}.mm-tab{flex:1}.mm-tabs{align-self:stretch}}
+
 @media print{
   @page{margin:12mm}
   body,.mc-page{background:#fff!important;color:#111!important}

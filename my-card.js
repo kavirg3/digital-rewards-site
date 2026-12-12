@@ -160,6 +160,123 @@
     return c;
   }
 
+  // ---- message your members (Hub v397) -----------------------------------------------------
+  // One card, two tabs: send a message yourself (4-digit PIN from Digital Rewards, 1 a day, 3 a week),
+  // or ask us to plan a campaign (the old Ask for a campaign form, moved into the second tab).
+  var IDEAS = [
+    ["Quiet-day special", "Quiet day special! Show your card today and get a little extra with your order. See you soon."],
+    ["Something new", "Something new just arrived! Pop in this week and be one of the first to try it."],
+    ["Weekend treat", "This weekend only: double stamps on your card. See you soon!"],
+    ["Holiday hours", "Our holiday hours: open [days and times]. Thank you for your support this year!"]
+  ];
+  function lockScreen(d, ta) {
+    var body = h("p", { cls: "mm-nb", text: ta.value || "Your message shows here." });
+    var name = (d.card && d.card.name) || d.business;
+    var t = new Date();
+    var el = h("div", { cls: "mm-phone", "aria-hidden": "true" },
+      h("div", { cls: "mm-notch" }),
+      h("div", { cls: "mm-time" }, h("span", { cls: "mm-date", text: t.toLocaleDateString("en-ZA", { weekday: "long", day: "numeric", month: "long" }) }),
+        h("span", { cls: "mm-clock", text: t.toLocaleTimeString("en-ZA", { hour: "2-digit", minute: "2-digit", hour12: false }) })),
+      h("div", { cls: "mm-note" },
+        h("div", { cls: "mm-nh" }, h("span", { cls: "mm-ico", text: String(d.business || "D").trim().charAt(0).toUpperCase() }), h("b", { text: name }), h("span", { cls: "mm-now", text: "now" })),
+        body));
+    ta.addEventListener("input", function () { body.textContent = ta.value || "Your message shows here."; });
+    return el;
+  }
+  function sentRows(wrap, ms) {
+    wrap.textContent = "";
+    var rs = (ms && ms.sent) || [];
+    if (!rs.length) return;
+    wrap.appendChild(h("span", { cls: "mc-lab", text: "Messages you sent" }));
+    wrap.appendChild(h("ul", { cls: "mc-list" }, rs.map(function (r) {
+      var when = new Date(r.sendAt || r.at), day = when.toLocaleDateString("en-ZA", { day: "numeric", month: "short" });
+      var meta = r.status === "scheduled" ? "Goes out " + day + " at " + when.toLocaleTimeString("en-ZA", { hour: "2-digit", minute: "2-digit", hour12: false })
+        : day + (r.sent != null ? " · sent to " + n0(r.sent) : "") + (r.back != null ? " · " + n0(r.back) + " came back within 7 days" : "");
+      return h("li", { cls: "mc-camp" }, h("span", { cls: "msg", text: "“" + r.message + "”" }), h("span", { cls: "meta", text: meta }));
+    })));
+  }
+  function messagesBox(d, askC) {
+    var ms = d.messages, members = ms.members != null ? ms.members : (d.members && d.members.total) || 0;
+    var ta = h("textarea", { cls: "mc-note mm-ta", rows: "3", maxlength: String(ms.maxLen || 300), placeholder: "e.g. Free muffin with any coffee today. Show your card at the till.", "aria-label": "Your message" });
+    var count = h("span", { cls: "mm-count", text: "0/" + (ms.maxLen || 300) });
+    ta.addEventListener("input", function () { count.textContent = ta.value.length + "/" + (ms.maxLen || 300); });
+    var ideas = h("div", { cls: "mc-chips" }, IDEAS.map(function (x) {
+      var b = h("button", { type: "button", cls: "mc-chip", text: x[0] });
+      b.addEventListener("click", function () { ta.value = x[1]; ta.dispatchEvent(new Event("input")); ta.focus(); });
+      return b;
+    }));
+    var later = false;
+    var when = h("input", { type: "datetime-local", cls: "mc-note mm-at", "aria-label": "Send at", hidden: true });
+    var seg = h("div", { cls: "mm-when", role: "radiogroup", "aria-label": "When to send" });
+    [["Send now", false], ["Pick a time", true]].forEach(function (x) {
+      var b = h("button", { type: "button", cls: "mm-seg", role: "radio", "aria-checked": x[1] === later ? "true" : "false", text: x[0] });
+      b.addEventListener("click", function () { later = x[1]; when.hidden = !later; seg.querySelectorAll(".mm-seg").forEach(function (y) { y.setAttribute("aria-checked", y === b ? "true" : "false"); }); });
+      seg.appendChild(b);
+    });
+    var pills = h("p", { cls: "mm-rules" });
+    var go = h("button", { type: "button", cls: "cta mc-send mm-go" });
+    var msg = h("p", { cls: "mc-sub", "aria-live": "polite" });
+    var pinIn = h("input", { cls: "mm-pin", type: "password", inputmode: "numeric", autocomplete: "off", maxlength: "4", pattern: "[0-9]*", placeholder: "••••", "aria-label": "Your 4-digit PIN" });
+    var send = h("button", { type: "button", cls: "cta mc-send", text: "Send" });
+    var pinStep = h("div", { cls: "mm-pinstep", hidden: true },
+      h("b", { text: "Enter your 4-digit PIN to send" }),
+      h("div", { cls: "mc-row" }, pinIn, send, (function () { var c = h("button", { type: "button", cls: "mc-btn", text: "Back" }); c.addEventListener("click", function () { pinStep.hidden = true; go.hidden = false; }); return c; })()),
+      h("p", { cls: "mc-sub", text: "Forgot your PIN? WhatsApp us and we'll send it again." }));
+    function setLeft(m) {
+      ms = m || ms;
+      pills.textContent = "";
+      var l = ms.left || { today: 0, week: 0 };
+      pills.appendChild(h("span", { cls: "mm-pill", text: (ms.perDay || 1) + " a day" }));
+      pills.appendChild(h("span", { cls: "mm-pill", text: n0(l.week) + " left this week" }));
+      pills.appendChild(document.createTextNode(" Goes to every member's phone. Keep it short and give them a reason to come in."));
+      var blocked = !l.today || !l.week;
+      go.disabled = blocked;
+      go.textContent = blocked ? (!l.today ? "Today's message is sent" : "This week's messages are sent") : "Send to " + n0(members) + " members";
+    }
+    go.addEventListener("click", function () {
+      msg.textContent = "";
+      if (ta.value.trim().length < 3) { msg.textContent = "Write your message first."; ta.focus(); return; }
+      if (later && !when.value) { msg.textContent = "Pick the day and time."; when.focus(); return; }
+      go.hidden = true; pinStep.hidden = false; pinIn.value = ""; pinIn.focus();
+    });
+    send.addEventListener("click", function () {
+      if (!/^\d{4}$/.test(pinIn.value)) { msg.textContent = "Type your 4-digit PIN."; return; }
+      send.disabled = true; msg.textContent = "Sending…";
+      var body = { message: ta.value, pin: pinIn.value };
+      if (later && when.value) body.at = new Date(when.value).toISOString();
+      fetch(API + "/" + encodeURIComponent(deal) + "/" + key + "/push", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), referrerPolicy: "no-referrer" })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || "Couldn't send that. Please WhatsApp us."); return j; }); })
+        .then(function (j) {
+          msg.textContent = j.done || "Sent ✓";
+          ta.value = ""; ta.dispatchEvent(new Event("input")); pinIn.value = ""; pinStep.hidden = true; go.hidden = false;
+          if (j.messages) { if (j.messages.members == null) j.messages.members = members; setLeft(j.messages); sentRows(sentWrap, j.messages); }
+        })
+        .catch(function (e) { msg.textContent = e.message; pinIn.value = ""; pinIn.focus(); })
+        .then(function () { send.disabled = false; });
+    });
+    pinIn.addEventListener("keydown", function (e) { if (e.key === "Enter") send.click(); });
+    var sentWrap = h("div", { cls: "mm-sent" });
+    setLeft(ms); sentRows(sentWrap, ms);
+    var mine = h("div", { cls: "mm-grid" },
+      h("div", { cls: "mm-comp" }, h("span", { cls: "mc-lab", text: "Need an idea?" }), ideas, h("div", { cls: "mm-tawrap" }, ta, count), seg, when, pills, h("div", { cls: "mc-row" }, go), pinStep, msg),
+      h("div", { cls: "mm-ph" }, lockScreen(d, ta), h("p", { cls: "mc-sub mm-cap", text: "What your members will see" })));
+    var tabs = h("div", { cls: "mm-tabs", role: "tablist", "aria-label": "How to send" });
+    var c = h("section", { cls: "glass mc-card mm-card mc-noprint", "data-mc-ask": "", "data-mc-messages": "" },
+      h("div", null, h("h2", { text: "Message your members" }), h("p", { cls: "mc-sub", text: "Send a special yourself in a minute, or tell us what you need and we'll plan it." })),
+      tabs, mine, askC, sentWrap);
+    if (askC) { askC.classList.add("mm-ask"); askC.removeAttribute("data-mc-ask"); askC.hidden = true; }
+    [["Send it myself", mine], ["Ask Digital Rewards to do it", askC]].forEach(function (x, i) {
+      if (!x[1]) return;
+      var b = h("button", { type: "button", role: "tab", cls: "mm-tab", "aria-selected": i === 0 ? "true" : "false", text: x[0] });
+      b.addEventListener("click", function () {
+        tabs.querySelectorAll(".mm-tab").forEach(function (y) { y.setAttribute("aria-selected", y === b ? "true" : "false"); });
+        mine.hidden = i !== 0; if (askC) askC.hidden = i !== 1;
+      });
+      tabs.appendChild(b);
+    });
+    return c;
+  }
+
   // ---- the page --------------------------------------------------------------------------
   function render(d) {
     var root = $("[data-mc-root]");
@@ -321,8 +438,9 @@
         workC.appendChild(h("ul", { cls: "mc-plan" }, w.plan.map(function (x) { return h("li", { text: x }); })));
       }
     }
-    // 8 · Ask for a campaign
+    // 8 · Ask for a campaign — inside "Message your members" when the client may send messages themselves (Hub v397)
     if (d.goals && d.goals.length) askC = askBox(d);
+    var msgC = d.ready && d.messages && d.messages.on ? messagesBox(d, askC) : null;
     // 11 · Monthly check-in (30 Nov 2026) — the form lives on my-month with the same key
     var ck = d.checkin, ckC = null;
     if (ck && ck.month) {
@@ -337,8 +455,9 @@
 
     rows(grid, [
       { cards: [ckC] },
-      { cards: [workC, askC] },
-      { cards: [prC, bmC] },
+      { cards: [msgC] },
+      { cards: msgC ? [workC, prC] : [workC, askC] },
+      { cards: msgC ? [bmC] : [prC, bmC] },
       { cards: [c1, c2], split: ["mc-s8", "mc-s4"] },
       { cards: [heatC, funC], split: ["mc-s7", "mc-s5"] },
       { cards: [c3, c4] },
