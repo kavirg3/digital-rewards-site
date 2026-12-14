@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Sola Gratia · Loyalty Success Plan | Digital Rewards</title>
+<meta name="description" content="Café Sola Gratia's loyalty programme success plan: turn occasional coffee customers into regulars.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#03050D">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="brand/png/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="brand/png/dr-app-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css?v=202611281200">
+<link rel="stylesheet" href="v2.css?v=202611281200">
+<style>
+/* Café Sola Gratia success plan – parts on top of styles.css + v2.css (prefix sg-) */
+.sg-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:#EAF3FF;background:rgba(158,139,255,.14);border:1px solid rgba(158,139,255,.35)}
+.sg-logo{display:block;width:min(340px,78%);height:auto;margin:0 0 -4px -6px;filter:drop-shadow(0 0 18px rgba(232,196,110,.28))}
+.sg-cardlogo{display:block;height:46px;width:auto;mix-blend-mode:multiply}
+.sg-push i img{display:block;width:100%;height:100%;border-radius:inherit}
+.sg-hero .lp-pass{background:linear-gradient(170deg,#FBF6EE,#EFE4D3);color:#4A3A22}
+.sg-hero .lp-top span{color:#8C7650;opacity:1}
+.sg-hero .lp-h{color:#3B2E1A}
+.sg-hero .lp-stamps i{border-color:rgba(176,140,70,.45)}
+.sg-hero .lp-stamps i.on{background:linear-gradient(160deg,#E2C47E,#B8913F);box-shadow:0 0 10px rgba(201,162,78,.5)}
+.sg-hero .lp-row{color:#6B5634;opacity:1}
+.sg-hero .lp-row b{color:#3B2E1A}
+.sg-hero .lp-qr{box-shadow:inset 0 0 0 1px rgba(176,140,70,.3)}
+.sg-hero .lp-chip.a{top:34px;right:0}
+.sg-hero .lp-chip.b{bottom:34px;left:2%}
+.sg-hero .lp-glow{background:radial-gradient(circle,rgba(158,139,255,.4),transparent 65%)}
+.sg-cup{font-size:26px;line-height:1}
+.sg-band{max-width:1200px;margin:0 auto;padding:34px 36px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;position:relative}
+.sg-band .big{font-size:clamp(22px,2.6vw,32px);font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:0}
+.sg-band p{margin:6px 0 0;color:#C4D4EE}
+.sg-x{display:flex;gap:10px;align-items:center}
+.sg-x span{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 18px;border-radius:16px;font-size:12px;font-weight:600;color:#A9BDDF;background:rgba(255,255,255,.04)}
+.sg-x span b{font-size:26px;color:#fff}
+.sg-x span.no{text-decoration:line-through;opacity:.6}
+.sg-x span.yes{background:rgba(255,232,31,.1);color:#FFE81F;box-shadow:inset 0 0 0 1px rgba(255,232,31,.4)}
+.sg-x span.yes b{color:#FFE81F}
+.sg-jobs{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.sg-job{position:relative;padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+.sg-job .orb{width:52px;height:52px}
+.sg-job .num{position:absolute;top:16px;right:18px;font-size:44px;font-weight:800;line-height:1;color:rgba(255,255,255,.07)}
+.sg-job b{font-size:16px;line-height:1.3}
+.sg-job span{color:#A9BDDF;font-size:14px}
+.sg-tgts{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.sg-tgt{position:relative;padding:24px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.sg-ring{position:relative;width:118px;height:118px}
+.sg-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.sg-ring circle{fill:none;stroke-width:9}
+.sg-ring .bg{stroke:rgba(255,255,255,.08)}
+.sg-ring .fg{stroke:url(#sgGrad);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.sg-ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800}
+.sg-ring .pct small{font-size:15px}
+.sg-tgt b{font-size:15px;line-height:1.35}
+.sg-tgt span{font-size:13px;color:#A9BDDF}
+.sg-tgt .sg-up{font-size:52px;line-height:1;font-weight:800;color:#FFE81F;text-shadow:0 0 22px rgba(255,232,31,.45)}
+
+/* calculator */
+.sg-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;position:relative;overflow:hidden}
+.sg-in{padding:32px;display:flex;flex-direction:column;gap:26px}
+.sg-out{padding:32px;display:flex;flex-direction:column;gap:22px;background:radial-gradient(ellipse 120% 80% at 80% 0%,rgba(158,139,255,.22),transparent 60%),rgba(3,5,13,.55);border-left:1px solid rgba(120,170,235,.14)}
+.sg-f{display:flex;flex-direction:column;gap:10px}
+.sg-f .lb{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;font-weight:600}
+.sg-f .lb small{display:block;font-weight:400;color:#A9BDDF;font-size:13px;margin-top:2px}
+.sg-val{display:flex;align-items:center;gap:2px;padding:0 12px;min-height:42px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(120,170,235,.22);font-weight:700;font-size:17px;color:#fff;flex:none}
+.sg-val input{width:66px;background:none!important;box-shadow:none!important;padding:0!important;min-height:0!important;border:0!important;color:inherit;font:inherit;text-align:right;outline:none;-moz-appearance:textfield}
+.sg-val input::-webkit-outer-spin-button,.sg-val input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sg-val:focus-within{border-color:#9E8BFF;box-shadow:0 0 0 3px rgba(158,139,255,.25)}
+input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;height:8px;min-height:0;border-radius:99px;background:linear-gradient(90deg,#38BDF8,#9E8BFF var(--p,50%),rgba(255,255,255,.1) var(--p,50%));outline:none;margin:6px 0}
+.sg-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid #9E8BFF;box-shadow:0 0 0 6px rgba(158,139,255,.2),0 6px 14px rgba(0,0,0,.5);cursor:grab}
+.sg-range::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid #9E8BFF;cursor:grab}
+.sg-pk{display:flex;gap:8px;flex-wrap:wrap}
+.sg-pk button{flex:1 1 0;min-width:56px;min-height:46px;border-radius:12px;border:1px solid rgba(120,170,235,.22);background:rgba(255,255,255,.04);color:#C4D4EE;font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
+.sg-pk button:hover{background:rgba(255,255,255,.08);color:#fff}
+.sg-pk button[aria-pressed="true"]{background:linear-gradient(180deg,#A588FC,#7C52FB);color:#070119;border-color:transparent;box-shadow:0 10px 22px -10px rgba(124,82,251,.9)}
+.sg-pk button .tg{display:block;font-size:10px;font-weight:600;opacity:.75;letter-spacing:.04em}
+.sg-hint{font-size:13px;color:#7FCFEF;margin:0}
+.sg-more{border-top:1px dashed rgba(120,170,235,.2);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sg-more .lb{font-size:14px}
+.sg-res-k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7FCFEF}
+.sg-money{font-size:clamp(46px,6.4vw,78px);font-weight:800;line-height:1;letter-spacing:-.03em;color:#FFE81F;text-shadow:0 0 34px rgba(255,232,31,.45);font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.sg-money small{font-size:.32em;font-weight:700;color:#EAF3FF;text-shadow:none;letter-spacing:0;margin-left:6px}
+.sg-yr{font-size:17px;color:#C4D4EE;margin:0}
+.sg-yr b{color:#fff}
+.sg-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sg-tile{padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(120,170,235,.14);display:flex;flex-direction:column;gap:4px}
+.sg-tile b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.sg-tile span{font-size:12px;color:#A9BDDF;line-height:1.35}
+.sg-tile.hot{background:rgba(158,139,255,.12);border-color:rgba(158,139,255,.4)}
+.sg-tile.hot b{color:#C9BCFF}
+.sg-flow{display:flex;flex-direction:column;gap:8px}
+.sg-fr{display:grid;grid-template-columns:150px 1fr 88px;align-items:center;gap:12px;font-size:13px}
+.sg-fr .t{color:#C4D4EE}
+.sg-fr .bar{height:12px;border-radius:99px;background:rgba(255,255,255,.05);overflow:hidden}
+.sg-fr .bar i{display:block;height:100%;border-radius:inherit;width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.sg-fr .a{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.sg-fr.in .bar i{background:linear-gradient(90deg,#38BDF8,#9E8BFF)}
+.sg-fr.out .bar i{background:rgba(255,120,120,.55)}
+.sg-fr.out .a{color:#FF9A9A}
+.sg-fr.net{border-top:1px solid rgba(120,170,235,.18);padding-top:8px}
+.sg-fr.net .bar i{background:linear-gradient(90deg,#FFD400,#FFE81F);box-shadow:0 0 14px rgba(255,232,31,.6)}
+.sg-fr.net .a{color:#FFE81F}
+.sg-chart{position:relative}
+.sg-chart .hd{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#A9BDDF;margin-bottom:10px}
+.sg-chart .hd b{color:#fff;font-size:14px}
+.sg-bars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:130px;align-items:end}
+.sg-bars div{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.sg-bars i{display:block;width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#9E8BFF,rgba(56,189,248,.5));height:0;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.sg-bars div:last-child i{background:linear-gradient(180deg,#FFE81F,#FFB800);box-shadow:0 0 18px rgba(255,232,31,.5)}
+.sg-bars small{font-size:10px;color:#7F93B8}
+.sg-fine{font-size:12px;color:#7F93B8;margin:0;line-height:1.5}
+.sg-sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(11,13,17,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(158,139,255,.45);box-shadow:0 18px 40px -16px rgba(0,0,0,.9);font-size:13px;color:#C4D4EE;transform:translateY(140%);transition:transform .3s}
+.sg-sticky b{font-size:22px;color:#FFE81F;font-variant-numeric:tabular-nums}
+.sg-sticky.on{transform:none}
+
+/* journey */
+.sg-road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.sg-road:before{content:"";position:absolute;left:6%;right:6%;top:31px;height:2px;background:linear-gradient(90deg,#38BDF8,#9E8BFF,#FFE81F)}
+.sg-st{position:relative;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.sg-st .orb{width:62px;height:62px;font-size:26px}
+.sg-st .d{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7FCFEF}
+.sg-st>b{font-size:18px}
+.sg-st>span:not(.orb):not(.d){color:#A9BDDF;font-size:14px}
+.sg-pushes{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:6px}
+.sg-push{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:18px;background:rgba(235,240,255,.1);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 28px -18px rgba(0,0,0,.9);box-sizing:border-box}
+.sg-push i{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:17px;background:#F7F0E7;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.sg-push>div{min-width:0;flex:1}
+.sg-push .h{display:flex;flex-direction:column-reverse;gap:1px}
+.sg-push strong{font-size:13px;color:#fff}
+.sg-push small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7FCFEF}
+.sg-push p{margin:2px 0 0;font-size:13px;line-height:1.4;color:#DDE6F7}
+.sg-push.hot{background:rgba(255,232,31,.1);border-color:rgba(255,232,31,.35)}
+.sg-rule{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(120,170,235,.16);align-self:flex-start}
+.sg-rule span{font-size:22px}
+.sg-rule p{margin:0;color:#A9BDDF;font-size:15px}
+.sg-rule b{color:#fff}
+
+/* staircase */
+.sg-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end}
+.sg-sp{position:relative;padding:24px;display:flex;flex-direction:column;gap:10px}
+.sg-sp:nth-child(1){min-height:170px}
+.sg-sp:nth-child(2){min-height:220px}
+.sg-sp:nth-child(3){min-height:280px;--c:#FFE81F;--ring:2px;box-shadow:0 30px 60px -26px rgba(255,232,31,.45)}
+.sg-sp .vis{display:flex;gap:4px;font-size:22px}
+.sg-sp p{margin:0;font-size:15px;color:#A9BDDF}
+.sg-sp b{display:block;font-size:22px;line-height:1.2;color:#fff;margin-top:4px}
+.sg-sp:nth-child(3) b{color:#FFE81F}
+.sg-goal{max-width:860px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+.sg-goal p{margin:0;font-size:19px;color:#C4D4EE;line-height:1.6}
+.sg-goal p b{color:#fff}
+
+@media (max-width:1100px){.sg-jobs,.sg-tgts{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){
+ .sg-calc{grid-template-columns:1fr}
+ .sg-out{border-left:0;border-top:1px solid rgba(120,170,235,.14)}
+ .sg-band{grid-template-columns:1fr;padding:26px 22px}
+ .sg-road{grid-template-columns:1fr 1fr;row-gap:28px}
+ .sg-road:before{display:none}
+ .sg-steps{grid-template-columns:1fr}
+ .sg-sp:nth-child(n){min-height:0}
+ .sg-sticky{display:flex}
+}
+@media (max-width:640px){
+ header .pill{display:none}
+ .sg-pk button{min-width:0}
+ header .cta{margin-left:0!important}
+ .sg-jobs,.sg-tgts{grid-template-columns:1fr 1fr}
+ .sg-job:last-child,.sg-tgt:last-child{grid-column:1/-1}
+ .sg-in,.sg-out{padding:22px 18px}
+ .sg-tiles{grid-template-columns:1fr 1fr}
+ .sg-tiles .sg-tile:last-child{grid-column:1/-1}
+ .sg-fr{grid-template-columns:104px 1fr 76px;font-size:12px}
+ .sg-more{grid-template-columns:1fr}
+ .sg-x{flex-wrap:wrap}
+ .sg-ring{width:96px;height:96px}
+ .sg-ring .pct{font-size:23px}
+ .sg-road{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.sg-ring .fg,.sg-bars i,.sg-fr .bar i{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div style="background: radial-gradient(ellipse 1200px 700px at 20% -6%, rgba(29,53,140,0.42), transparent 62%), #03050D; color: #EAF3FF; font-family: Sora, system-ui, sans-serif; font-size: 16px; line-height: 1.5; color-scheme: dark">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset=".6" stop-color="#9E8BFF"/><stop offset="1" stop-color="#FFE81F"/></linearGradient></defs></svg>
+
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(11,13,17,0.74); backdrop-filter: blur(22px) saturate(150%); border-bottom: 1px solid rgba(120,170,235,0.16)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px">
+<a href="./" style="display: flex; align-items: center; min-height: 44px"><img src="brand/dr-logo-horizontal.svg" alt="Digital Rewards" width="198" height="34" style="display:block"></a>
+<nav aria-label="Page" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px">
+<a class="pill" href="#jobs">Your 5 jobs</a>
+<a class="pill" href="#targets">90-day targets</a>
+<a class="cta" href="#calculator" style="min-height: 44px; padding: 0 18px; font-size: 14px; margin-left: 8px">See the money</a>
+</nav>
+</div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="v2-sec sg-hero" style="padding-top: 56px">
+<div class="v2-in" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center" id="sgHeroGrid">
+<div style="display:flex;flex-direction:column;gap:22px">
+<img class="sg-logo" src="media/sola-gratia-logo-gold.webp" alt="Café Sola Gratia" width="680" height="372">
+<span class="sg-tag">Loyalty Programme Success Plan</span>
+<h1 class="v2-h1">Turn occasional coffee customers into <span class="v2-v">regulars.</span></h1>
+<p class="v2-sub">One stamp for every qualifying coffee. Ten stamps and the next coffee is free. Simple for your customers, and a clear plan for you to make it pay.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="cta" href="#calculator">See what it's worth to you</a>
+<a class="pill" href="#jobs" style="border:1px solid rgba(120,170,235,.28)">Your five jobs →</a>
+</div>
+</div>
+<div class="lp-vis" aria-hidden="true">
+<div class="lp-glow"></div>
+<div class="lp-phone"><div class="lp-pass">
+<div class="lp-top"><img class="sg-cardlogo" src="media/sola-gratia-logo.webp" alt="" width="300" height="164"><span>Coffee card</span></div>
+<p class="lp-h">Collect 10 stamps,<br>your next coffee is on us</p>
+<div class="lp-stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+<div class="lp-row"><div>Stamps<b>7 / 10</b></div><div style="text-align: right">Member<b>Lerato K.</b></div></div>
+<div class="lp-qr"><div></div></div>
+</div></div>
+<div class="lp-chip a">☕ 3 more coffees to a free one</div>
+<div class="lp-chip b">✓ Added to Apple Wallet</div>
+</div>
+</div>
+</section>
+
+<!-- WHAT SUCCESS MEANS -->
+<section style="padding: 0 24px 24px">
+<div class="glass sg-band">
+<div class="sg-x" aria-hidden="true"><span class="no"><b>📲</b>Sign-ups</span><span class="yes"><b>🔁</b>Comebacks</span></div>
+<div>
+<p class="big">Success is not how many people join the card. It's how many <span class="v2-y">come back.</span></p>
+<p>Every number in this plan is about one thing: the customer walking through the door again.</p>
+</div>
+</div>
+</section>
+
+<!-- FIVE JOBS -->
+<section class="v2-sec" id="jobs">
+<div class="v2-in">
+<div class="v2-head"><span class="v2-kick">Your five responsibilities as the owner</span><h2 class="v2-h2">Five habits that make the card pay.</h2></div>
+<div class="sg-jobs">
+<div class="glass sg-job" style="--c:#38BDF8"><span class="num" aria-hidden="true">1</span><span class="orb" style="color:#38BDF8"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M19 8v6M16 11h6"/></svg></span><b>Invite every coffee customer</b><span>Every eligible customer gets asked to join. No one leaves without the offer.</span></div>
+<div class="glass sg-job" style="--c:#9E8BFF"><span class="num" aria-hidden="true">2</span><span class="orb" style="color:#9E8BFF"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><b>Stamp every coffee</b><span>Every qualifying purchase gets its stamp. A missed stamp is a lost reason to return.</span></div>
+<div class="glass sg-job" style="--c:#38BDF8"><span class="num" aria-hidden="true">3</span><span class="orb" style="color:#7FCFEF"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><b>Watch the 30-day return</b><span>How many new members buy again within 30 days?</span></div>
+<div class="glass sg-job" style="--c:#FFE81F"><span class="num" aria-hidden="true">4</span><span class="orb" style="color:#FFE81F"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3zM12 7v13M3 12h18M12 7S10.5 3 8 3a2 2 0 000 4h4zm0 0s1.5-4 4-4a2 2 0 010 4h-4z"/></svg></span><b>Count the free coffees</b><span>How many customers fill all 10 stamps and redeem their reward?</span></div>
+<div class="glass sg-job" style="--c:#9E8BFF"><span class="num" aria-hidden="true">5</span><span class="orb" style="color:#C9BCFF"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg></span><b>Keep them going after the reward</b><span>A free coffee is not the end. Get them started on the next card.</span></div>
+</div>
+</div>
+</section>
+
+<!-- TARGETS -->
+<section class="v2-sec" id="targets" style="padding-top: 24px">
+<div class="v2-in">
+<div class="v2-head"><span class="v2-kick">Our 90-day targets</span><h2 class="v2-h2">What good looks like by day 90.</h2></div>
+<div class="sg-tgts">
+<div class="glass sg-tgt"><div class="sg-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" data-pct="80"/></svg><span class="pct">80<small>%</small></span></div><b>Eligible customers invited</b><span>to join the card</span></div>
+<div class="glass sg-tgt"><div class="sg-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" data-pct="30"/></svg><span class="pct">30<small>%</small></span></div><b>New members back</b><span>within 30 days</span></div>
+<div class="glass sg-tgt"><div class="sg-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" data-pct="20"/></svg><span class="pct">20<small>%</small></span></div><b>Members fill their card</b><span>all 10 stamps within 90 days</span></div>
+<div class="glass sg-tgt"><div class="sg-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" data-pct="90"/></svg><span class="pct">90<small>%+</small></span></div><b>Stamps issued correctly</b><span>accuracy at the till</span></div>
+<div class="glass sg-tgt" style="--c:#FFE81F"><div class="sg-ring" style="display:grid;place-items:center"><span class="sg-up">↑</span></div><b>More repeat coffee sales</b><span>a measurable increase</span></div>
+</div>
+</div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="v2-sec" id="calculator">
+<div class="v2-in">
+<div class="v2-head c"><span class="v2-kick">The money</span><h2 class="v2-h2">What regulars are worth to <span class="v2-y">Café Sola Gratia.</span></h2><p class="v2-sub">Move the numbers to match your shop. Everything updates as you go.</p></div>
+
+<div class="glass sg-calc" style="--c:#9E8BFF;--ring:2px;box-shadow:0 30px 60px -26px rgba(158,139,255,.6)" data-sg-calc>
+<div class="sg-in">
+<div class="sg-f">
+<div class="lb"><label for="sgC">Coffee customers a month<small>Different people who buy a coffee</small></label><span class="sg-val"><input id="sgC" type="number" inputmode="numeric" min="50" max="5000" value="800" data-k="cust"></span></div>
+<input class="sg-range" type="range" min="50" max="3000" step="50" value="800" data-k="cust" aria-label="Coffee customers a month">
+</div>
+<div class="sg-f">
+<div class="lb"><label for="sgP">Average coffee price</label><span class="sg-val">R<input id="sgP" type="number" inputmode="numeric" min="10" max="150" value="38" data-k="price"></span></div>
+<input class="sg-range" type="range" min="15" max="90" step="1" value="38" data-k="price" aria-label="Average coffee price in rand">
+</div>
+<div class="sg-f">
+<div class="lb"><span id="sgRl">Customers who come back more</span></div>
+<div class="sg-pk" role="group" aria-labelledby="sgRl" data-pick="ret">
+<button type="button" data-v="10">10%</button><button type="button" data-v="20">20%</button><button type="button" data-v="30" aria-pressed="true">30%<span class="tg">TARGET</span></button><button type="button" data-v="40">40%</button><button type="button" data-v="50">50%</button>
+</div>
+<p class="sg-hint" data-hint-ret></p>
+</div>
+<div class="sg-f">
+<div class="lb"><span id="sgVl">Extra coffees each, per month</span></div>
+<div class="sg-pk" role="group" aria-labelledby="sgVl" data-pick="extra">
+<button type="button" data-v="1">+1</button><button type="button" data-v="2" aria-pressed="true">+2</button><button type="button" data-v="3">+3</button><button type="button" data-v="4">+4</button>
+</div>
+</div>
+<div class="sg-more">
+<div class="sg-f">
+<div class="lb"><label for="sgK">Cost to make one coffee<small>Beans, milk, cup</small></label><span class="sg-val">R<input id="sgK" type="number" inputmode="numeric" min="0" max="80" value="12" data-k="cost"></span></div>
+</div>
+<div class="sg-f">
+<div class="lb"><span id="sgPl">Your Digital Rewards plan</span></div>
+<div class="sg-pk" role="group" aria-labelledby="sgPl" data-pick="plan">
+<button type="button" data-v="995" aria-pressed="true">R995<span class="tg">STARTER</span></button><button type="button" data-v="2495">R2,495<span class="tg">GROWTH</span></button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="sg-out" aria-live="polite">
+<div>
+<div class="sg-res-k">Extra profit, every month</div>
+<div class="sg-money"><span data-out="net">R0</span><small>/month</small></div>
+<p class="sg-yr"><b data-out="year">R0</b> in your first year, after free coffees and your plan.</p>
+</div>
+<div class="sg-tiles">
+<div class="sg-tile"><b data-out="cups">0</b><span>extra paid coffees a month</span></div>
+<div class="sg-tile"><b data-out="free">0</b><span>free coffees you give away</span></div>
+<div class="sg-tile hot"><b data-out="roi">0×</b><span>back for every R1 on your plan</span></div>
+</div>
+<div class="sg-flow">
+<div class="sg-fr in"><span class="t">Extra coffee sales</span><span class="bar"><i data-bar="sales"></i></span><span class="a" data-out="sales">R0</span></div>
+<div class="sg-fr out"><span class="t">Making those coffees</span><span class="bar"><i data-bar="make"></i></span><span class="a" data-out="make">−R0</span></div>
+<div class="sg-fr out"><span class="t">Free coffees</span><span class="bar"><i data-bar="freec"></i></span><span class="a" data-out="freec">−R0</span></div>
+<div class="sg-fr out"><span class="t">Your plan</span><span class="bar"><i data-bar="plan"></i></span><span class="a" data-out="plan">−R0</span></div>
+<div class="sg-fr net"><span class="t"><b>Money in your pocket</b></span><span class="bar"><i data-bar="net"></i></span><span class="a" data-out="net2">R0</span></div>
+</div>
+<div class="sg-chart">
+<div class="hd"><span>Money built up over 12 months</span><b data-out="payback"></b></div>
+<div class="sg-bars" data-bars></div>
+</div>
+<p class="sg-fine">An estimate, not a promise. It grows over the first 90 days as members build the habit, then holds steady. Free coffees are counted on every coffee your returning members buy, not only the extra ones.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- JOURNEY -->
+<section class="v2-sec" style="padding-top: 24px">
+<div class="v2-in">
+<div class="v2-head"><span class="v2-kick">One customer, 90 days</span><h2 class="v2-h2">From first coffee to regular.</h2><p class="v2-sub">At every step, a message lands on their phone's lock screen to bring them back.</p></div>
+<div class="sg-road">
+<div class="sg-st"><span class="orb" style="color:#38BDF8" aria-hidden="true">☕</span><span class="d">Day 1</span><b>Joins at the till</b><span>Invited, card in their phone, first stamp.</span>
+<div class="sg-pushes"><div class="sg-push"><i aria-hidden="true"><img src="media/sola-gratia-icon.png" alt="" width="32" height="32"></i><div><div class="h"><strong>Café Sola Gratia</strong><small>When they join</small></div><p>Welcome to Café Sola Gratia! Your first stamp is on the card. 9 more to a free coffee ☕</p></div></div></div></div>
+<div class="sg-st"><span class="orb" style="color:#7FCFEF" aria-hidden="true">🔁</span><span class="d">Within 30 days</span><b>Comes back</b><span>The visit that matters most. Target: 30%.</span>
+<div class="sg-pushes"><div class="sg-push"><i aria-hidden="true"><img src="media/sola-gratia-icon.png" alt="" width="32" height="32"></i><div><div class="h"><strong>Café Sola Gratia</strong><small>Day 14, no visit yet</small></div><p>We miss you! Pop in this week, your next stamp is waiting.</p></div></div></div></div>
+<div class="sg-st"><span class="orb" style="color:#9E8BFF" aria-hidden="true">🎁</span><span class="d">By day 90</span><b>Fills the card</b><span>10 stamps, free coffee earned. Target: 20%.</span>
+<div class="sg-pushes"><div class="sg-push"><i aria-hidden="true"><img src="media/sola-gratia-icon.png" alt="" width="32" height="32"></i><div><div class="h"><strong>Café Sola Gratia</strong><small>At 8 stamps</small></div><p>Only 2 more coffees to your free one.</p></div></div><div class="sg-push hot"><i aria-hidden="true"><img src="media/sola-gratia-icon.png" alt="" width="32" height="32"></i><div><div class="h"><strong>Café Sola Gratia</strong><small>At 10 stamps</small></div><p>Your free coffee is ready! Show your card at the till.</p></div></div><div class="sg-push"><i aria-hidden="true"><img src="media/sola-gratia-icon.png" alt="" width="32" height="32"></i><div><div class="h"><strong>Café Sola Gratia</strong><small>Reward not used after 7 days</small></div><p>Don't forget, your free coffee is still waiting for you.</p></div></div></div></div>
+<div class="sg-st"><span class="orb" style="color:#FFE81F" aria-hidden="true">⭐</span><span class="d">After the reward</span><b>Starts again</b><span>A new card, and the habit keeps going.</span>
+<div class="sg-pushes"><div class="sg-push"><i aria-hidden="true"><img src="media/sola-gratia-icon.png" alt="" width="32" height="32"></i><div><div class="h"><strong>Café Sola Gratia</strong><small>After the free coffee</small></div><p>Your new card is ready. 10 more stamps to your next free coffee.</p></div></div></div></div>
+</div>
+<div class="sg-rule"><span aria-hidden="true">🔕</span><p><b>Never more than 1 message a day or 3 a week.</b> Enough to bring them back, never enough to annoy them.</p></div>
+</div>
+</section>
+
+<!-- STAIRCASE -->
+<section class="v2-sec">
+<div class="v2-in">
+<div class="v2-head c"><span class="v2-kick">The most important thing to remember</span></div>
+<div class="sg-steps">
+<div class="glass sg-sp" style="--c:#38BDF8"><span class="vis" aria-hidden="true">☕</span><p>A customer who visits once is</p><b>a sale.</b></div>
+<div class="glass sg-sp" style="--c:#9E8BFF"><span class="vis" aria-hidden="true">☕☕</span><p>A customer who returns is</p><b>the beginning of a relationship.</b></div>
+<div class="glass sg-sp"><span class="vis" aria-hidden="true">☕☕☕☕</span><p>A customer who keeps returning is</p><b>what builds a successful coffee shop.</b></div>
+</div>
+<div class="sg-goal">
+<p>Our goal is not simply to give away free coffee. It's to use free coffee as the reason to come back, bringing <b>more paying customers, more repeat visits and more revenue</b> for Café Sola Gratia.</p>
+<a class="cta" href="#calculator">Run the numbers again</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<div class="sg-sticky" data-sticky aria-hidden="true"><span>Extra profit a month</span><b data-out="net3">R0</b></div>
+
+<footer style="padding: 36px 24px; border-top: 1px solid rgba(120,170,235,0.16); background: rgba(11,13,17,0.74)">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 13px; color: #A9BDDF">
+<img src="brand/dr-logo-horizontal.svg" alt="Digital Rewards" width="163" height="28" style="display:block">
+<div>Prepared for Café Sola Gratia by Digital Rewards</div>
+<div>© 2026 Digital Rewards · <a href="privacy">Privacy policy</a></div>
+</div>
+</footer>
+
+</div>
+<script>
+(function(){
+  var heroGrid=document.getElementById('sgHeroGrid');
+  function heroLayout(){heroGrid.style.gridTemplateColumns=window.innerWidth<=900?'1fr':'minmax(0,1.15fr) minmax(0,.85fr)'}
+  heroLayout();window.addEventListener('resize',heroLayout);
+
+  // target rings fill when seen
+  var rings=document.querySelectorAll('.sg-ring .fg');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=+e.target.getAttribute('data-pct');e.target.style.strokeDashoffset=314-314*p/100;io.unobserve(e.target)}})},{threshold:.4});
+  rings.forEach(function(r){io.observe(r)});
+
+  // calculator
+  var box=document.querySelector('[data-sg-calc]');
+  var s={cust:800,price:38,ret:30,extra:2,cost:12,plan:995};
+  var shown={};
+  function R(n){var neg=n<0;n=Math.round(Math.abs(n));return (neg?'−R':'R')+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  function N(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  function count(el,key,to,fmt){
+    var from=shown[key]||0;shown[key]=to;var t0=null,d=550;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(to);return}
+    function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d);k=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*k);if(k<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f);
+  }
+  function out(k,v,fmt){document.querySelectorAll('[data-out="'+k+'"]').forEach(function(el){count(el,k+el.tagName+(el.closest('.sg-sticky')?'s':''),v,fmt)})}
+  function bar(k,v,max){var el=box.querySelector('[data-bar="'+k+'"]');el.style.width=Math.max(0,Math.min(100,v/max*100))+'%'}
+  var barsWrap=box.querySelector('[data-bars]');
+  for(var m=1;m<=12;m++){var d=document.createElement('div');d.innerHTML='<i></i><small>'+(m===12?'12':m)+'</small>';barsWrap.appendChild(d)}
+  function calc(){
+    var back=Math.round(s.cust*s.ret/100);
+    var cups=back*s.extra;
+    var sales=cups*s.price;
+    var make=cups*s.cost;
+    var free=Math.round(back*(1+s.extra)/10);
+    var freec=free*s.cost;
+    var gross=sales-make-freec;
+    var net=gross-s.plan;
+    // ramp over the first 90 days, then steady
+    var cum=0,cums=[];
+    for(var m=1;m<=12;m++){cum+=gross*Math.min(1,m/3)-s.plan;cums.push(cum)}
+    var year=cum;
+    var roi=s.plan>0?gross/s.plan:0;
+    var perDay=gross/30;
+    var payDays=perDay>0?Math.ceil(s.plan/perDay):0;
+    out('net',net,R);out('net2',net,R);out('net3',net,R);
+    out('year',year,R);
+    out('cups',cups,N);out('free',free,N);
+    out('roi',roi,function(v){return (Math.round(v*10)/10).toFixed(1).replace('.0','')+'×'});
+    out('sales',sales,R);
+    out('make',-make,R);out('freec',-freec,R);out('plan',-s.plan,R);
+    bar('sales',sales,sales);bar('make',make,sales);bar('freec',freec,sales);bar('plan',s.plan,sales);bar('net',net,sales);
+    var pb=box.querySelector('[data-out="payback"]');
+    pb.textContent=payDays>0&&payDays<=30?'Pays for itself in '+payDays+(payDays===1?' day':' days')+' a month':'';
+    var max=Math.max.apply(null,cums.map(function(v){return Math.max(v,0)}))||1;
+    barsWrap.querySelectorAll('i').forEach(function(el,i){el.style.height=Math.max(2,Math.max(0,cums[i])/max*100)+'%';el.title='Month '+(i+1)+': '+R(cums[i])});
+    box.querySelector('[data-hint-ret]').textContent=N(back)+' of your '+N(s.cust)+' coffee customers';
+    box.querySelectorAll('.sg-range').forEach(function(r){var p=(r.value-r.min)/(r.max-r.min)*100;r.style.setProperty('--p',p+'%')});
+  }
+  box.querySelectorAll('[data-k]').forEach(function(el){
+    el.addEventListener('input',function(){
+      var k=el.getAttribute('data-k');var v=parseFloat(el.value);if(isNaN(v))return;
+      s[k]=v;
+      box.querySelectorAll('[data-k="'+k+'"]').forEach(function(o){if(o!==el)o.value=v});
+      calc();
+    });
+  });
+  box.querySelectorAll('[data-pick]').forEach(function(g){
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      s[g.getAttribute('data-pick')]=+b.getAttribute('data-v');calc();
+    });
+  });
+  calc();
+
+  // phone answer bar while the calculator is on screen
+  var st=document.querySelector('[data-sticky]');
+  new IntersectionObserver(function(es){es.forEach(function(e){st.classList.toggle('on',e.isIntersecting)})},{threshold:.05}).observe(box.querySelector('.sg-in'));
+})();
+</script>
+</body>
+</html>
