@@ -59,6 +59,7 @@
 .sg-ring .pct small{font-size:15px}
 .sg-tgt b{font-size:15px;line-height:1.35}
 .sg-tgt span{font-size:13px;color:#A9BDDF}
+.sg-tgt .how{margin-top:auto;padding-top:12px;border-top:1px dashed rgba(120,170,235,.2);font-size:12px;line-height:1.45;color:#8FA3C6;width:100%}
 .sg-tgt .sg-up{font-size:52px;line-height:1;font-weight:800;color:#FFE81F;text-shadow:0 0 22px rgba(255,232,31,.45)}
 
 /* calculator */
@@ -114,6 +115,13 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 .sg-bars i{display:block;width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#9E8BFF,rgba(56,189,248,.5));height:0;transition:height .8s cubic-bezier(.2,.8,.2,1)}
 .sg-bars div:last-child i{background:linear-gradient(180deg,#FFE81F,#FFB800);box-shadow:0 0 18px rgba(255,232,31,.5)}
 .sg-bars small{font-size:10px;color:#7F93B8}
+.sg-fr .t small{font-size:11px;color:#7F93B8}
+.sg-asm{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(120,170,235,.14)}
+.sg-asm>b{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7FCFEF;margin-bottom:8px}
+.sg-asm ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.sg-asm li{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:5px}
+.sg-asm li span{color:#A9BDDF}
+.sg-asm li em{font-style:normal;font-weight:700;color:#fff;text-align:right}
 .sg-fine{font-size:12px;color:#7F93B8;margin:0;line-height:1.5}
 .sg-sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(11,13,17,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(158,139,255,.45);box-shadow:0 18px 40px -16px rgba(0,0,0,.9);font-size:13px;color:#C4D4EE;transform:translateY(140%);transition:transform .3s}
 .sg-sticky b{font-size:22px;color:#FFE81F;font-variant-numeric:tabular-nums}
@@ -141,6 +149,28 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 .sg-rule p{margin:0;color:#A9BDDF;font-size:15px}
 .sg-rule b{color:#fff}
 
+/* monthly report */
+.sg-rep{position:relative;padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.sg-rep-h{display:flex;align-items:center;gap:12px}
+.sg-rep-h img{border-radius:10px}
+.sg-rep-h b{display:block;font-size:17px}
+.sg-rep-h span{font-size:13px;color:#A9BDDF}
+.sg-rep-t{display:flex;flex-direction:column}
+.sg-rep-t .r{display:grid;grid-template-columns:240px 1fr;gap:16px;padding:13px 0;border-top:1px solid rgba(120,170,235,.12);font-size:15px}
+.sg-rep-t .r.hd{border-top:0;padding-top:0;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7FCFEF}
+.sg-rep-t .r span{color:#C4D4EE}
+/* managed growth */
+.sg-mg{position:relative;--c:#9E8BFF;--ring:2px;box-shadow:0 30px 60px -26px rgba(158,139,255,.6);padding:36px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.sg-mg .l{display:flex;flex-direction:column;gap:16px}
+.sg-plan{font-size:15px;white-space:nowrap;color:#C9BCFF;border-color:rgba(158,139,255,.4)}
+.sg-be{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:rgba(255,232,31,.07);border:1px solid rgba(255,232,31,.3)}
+.sg-be-n{flex:none;font-size:40px;font-weight:800;line-height:1;color:#FFE81F;text-shadow:0 0 20px rgba(255,232,31,.4);font-variant-numeric:tabular-nums}
+.sg-be p{margin:0;font-size:15px;line-height:1.5;color:#C4D4EE}
+.sg-be b{color:#fff}
+.sg-mg-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.sg-mg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.sg-mg-list li{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(120,170,235,.12)}
+.sg-tick{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(158,139,255,.18);color:#C9BCFF}
 /* staircase */
 .sg-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end}
 .sg-sp{position:relative;padding:24px;display:flex;flex-direction:column;gap:10px}
@@ -163,6 +193,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
  .sg-road{grid-template-columns:1fr 1fr;row-gap:28px}
  .sg-road:before{display:none}
  .sg-steps{grid-template-columns:1fr}
+ .sg-mg{grid-template-columns:1fr;padding:26px 22px;gap:24px}
  .sg-sp:nth-child(n){min-height:0}
  .sg-sticky{display:flex}
 }
@@ -181,6 +212,10 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
  .sg-ring{width:96px;height:96px}
  .sg-ring .pct{font-size:23px}
  .sg-road{grid-template-columns:1fr}
+ .sg-rep{padding:20px 18px}
+ .sg-rep-t .r{grid-template-columns:1fr;gap:2px}
+ .sg-rep-t .r.hd{display:none}
+ .sg-asm ul{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.sg-ring .fg,.sg-bars i,.sg-fr .bar i{transition:none}}
 </style>
@@ -260,13 +295,13 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 <!-- TARGETS -->
 <section class="v2-sec" id="targets" style="padding-top: 24px">
 <div class="v2-in">
-<div class="v2-head"><span class="v2-kick">Our 90-day targets</span><h2 class="v2-h2">What good looks like by day 90.</h2></div>
+<div class="v2-head"><span class="v2-kick">Our 90-day targets</span><h2 class="v2-h2">What good looks like by day 90.</h2><p class="v2-sub">Each target has one clear way to count it, so you always know where you stand.</p></div>
 <div class="sg-tgts">
-<div class="glass sg-tgt"><div class="sg-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" data-pct="80"/></svg><span class="pct">80<small>%</small></span></div><b>Eligible customers invited</b><span>to join the card</span></div>
-<div class="glass sg-tgt"><div class="sg-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" data-pct="30"/></svg><span class="pct">30<small>%</small></span></div><b>New members back</b><span>within 30 days</span></div>
-<div class="glass sg-tgt"><div class="sg-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" data-pct="20"/></svg><span class="pct">20<small>%</small></span></div><b>Members fill their card</b><span>all 10 stamps within 90 days</span></div>
-<div class="glass sg-tgt"><div class="sg-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" data-pct="90"/></svg><span class="pct">90<small>%+</small></span></div><b>Stamps issued correctly</b><span>accuracy at the till</span></div>
-<div class="glass sg-tgt" style="--c:#FFE81F"><div class="sg-ring" style="display:grid;place-items:center"><span class="sg-up">↑</span></div><b>More repeat coffee sales</b><span>a measurable increase</span></div>
+<div class="glass sg-tgt"><div class="sg-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" data-pct="80"/></svg><span class="pct">80<small>%</small></span></div><b>of eligible coffee customers invited to join</b><span class="how">How we count: new sign-ups compared with coffee customers served.</span></div>
+<div class="glass sg-tgt"><div class="sg-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" data-pct="30"/></svg><span class="pct">30<small>%</small></span></div><b>of new members buy another coffee within 30 days</b><span class="how">Counted only for members who joined at least 30 days ago.</span></div>
+<div class="glass sg-tgt"><div class="sg-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" data-pct="20"/></svg><span class="pct">20<small>%</small></span></div><b>of new members complete all 10 stamps within 90 days</b><span class="how">Counted only for members who joined at least 90 days ago.</span></div>
+<div class="glass sg-tgt"><div class="sg-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" data-pct="90"/></svg><span class="pct">90<small>%+</small></span></div><b>of eligible purchases correctly stamped</b><span class="how">Stamps issued compared with coffees sold at the till, checked weekly.</span></div>
+<div class="glass sg-tgt" style="--c:#FFE81F"><div class="sg-ring" style="display:grid;place-items:center"><span class="sg-up">↑</span></div><b>more repeat coffee sales than before launch</b><span class="how">We record your repeat-purchase rate in the month before launch, then compare every month.</span></div>
 </div>
 </div>
 </section>
@@ -274,7 +309,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 <!-- CALCULATOR -->
 <section class="v2-sec" id="calculator">
 <div class="v2-in">
-<div class="v2-head c"><span class="v2-kick">The money</span><h2 class="v2-h2">What regulars are worth to <span class="v2-y">Café Sola Gratia.</span></h2><p class="v2-sub">Move the numbers to match your shop. Everything updates as you go.</p></div>
+<div class="v2-head c"><span class="v2-kick">The money</span><h2 class="v2-h2">What regulars are worth to <span class="v2-y">Café Sola Gratia.</span></h2><p class="v2-sub">Here is an example for a café your size. Move the numbers to match your shop and everything updates as you go.</p></div>
 
 <div class="glass sg-calc" style="--c:#9E8BFF;--ring:2px;box-shadow:0 30px 60px -26px rgba(158,139,255,.6)" data-sg-calc>
 <div class="sg-in">
@@ -291,7 +326,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 <div class="sg-pk" role="group" aria-labelledby="sgRl" data-pick="ret">
 <button type="button" data-v="10">10%</button><button type="button" data-v="20">20%</button><button type="button" data-v="30" aria-pressed="true">30%<span class="tg">TARGET</span></button><button type="button" data-v="40">40%</button><button type="button" data-v="50">50%</button>
 </div>
-<p class="sg-hint" data-hint-ret></p>
+<p class="sg-hint" data-hint-ret>240 of your 800 coffee customers</p>
 </div>
 <div class="sg-f">
 <div class="lb"><span id="sgVl">Extra coffees each, per month</span></div>
@@ -304,10 +339,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 <div class="lb"><label for="sgK">Cost to make one coffee<small>Beans, milk, cup</small></label><span class="sg-val">R<input id="sgK" type="number" inputmode="numeric" min="0" max="80" value="12" data-k="cost"></span></div>
 </div>
 <div class="sg-f">
-<div class="lb"><span id="sgPl">Your Digital Rewards plan</span></div>
-<div class="sg-pk" role="group" aria-labelledby="sgPl" data-pick="plan">
-<button type="button" data-v="995" aria-pressed="true">R995<span class="tg">STARTER</span></button><button type="button" data-v="2495">R2,495<span class="tg">GROWTH</span></button>
-</div>
+<div class="lb"><span>Your Digital Rewards plan<small>Already counted in your profit</small></span><span class="sg-val sg-plan">Starter · R995</span></div>
 </div>
 </div>
 </div>
@@ -315,25 +347,33 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 <div class="sg-out" aria-live="polite">
 <div>
 <div class="sg-res-k">Extra profit, every month</div>
-<div class="sg-money"><span data-out="net">R0</span><small>/month</small></div>
-<p class="sg-yr"><b data-out="year">R0</b> in your first year, after free coffees and your plan.</p>
+<div class="sg-money"><span data-out="net">R10,621</span><small>/month</small></div>
+<p class="sg-yr">From <b data-out="sales2">R18,240</b> extra coffee sales. This is what's left after making the coffees, the free coffees and your plan. <b data-out="year">R115,836</b> in your first year.</p>
 </div>
 <div class="sg-tiles">
-<div class="sg-tile"><b data-out="cups">0</b><span>extra paid coffees a month</span></div>
-<div class="sg-tile"><b data-out="free">0</b><span>free coffees you give away</span></div>
-<div class="sg-tile hot"><b data-out="roi">0×</b><span>back for every R1 on your plan</span></div>
+<div class="sg-tile"><b data-out="cups">480</b><span>extra paid coffees a month</span></div>
+<div class="sg-tile"><b data-out="free">72</b><span>free coffees you give away</span></div>
+<div class="sg-tile hot"><b data-out="roi">11.7×</b><span>back for every R1 on your plan</span></div>
 </div>
 <div class="sg-flow">
-<div class="sg-fr in"><span class="t">Extra coffee sales</span><span class="bar"><i data-bar="sales"></i></span><span class="a" data-out="sales">R0</span></div>
-<div class="sg-fr out"><span class="t">Making those coffees</span><span class="bar"><i data-bar="make"></i></span><span class="a" data-out="make">−R0</span></div>
-<div class="sg-fr out"><span class="t">Free coffees</span><span class="bar"><i data-bar="freec"></i></span><span class="a" data-out="freec">−R0</span></div>
-<div class="sg-fr out"><span class="t">Your plan</span><span class="bar"><i data-bar="plan"></i></span><span class="a" data-out="plan">−R0</span></div>
-<div class="sg-fr net"><span class="t"><b>Money in your pocket</b></span><span class="bar"><i data-bar="net"></i></span><span class="a" data-out="net2">R0</span></div>
+<div class="sg-fr in"><span class="t">Extra coffee sales <small>(revenue)</small></span><span class="bar"><i data-bar="sales"></i></span><span class="a" data-out="sales">R18,240</span></div>
+<div class="sg-fr out"><span class="t">Making those coffees</span><span class="bar"><i data-bar="make"></i></span><span class="a" data-out="make">−R5,760</span></div>
+<div class="sg-fr out"><span class="t">Free coffees</span><span class="bar"><i data-bar="freec"></i></span><span class="a" data-out="freec">−R864</span></div>
+<div class="sg-fr out"><span class="t">Your plan</span><span class="bar"><i data-bar="plan"></i></span><span class="a" data-out="plan">−R995</span></div>
+<div class="sg-fr net"><span class="t"><b>Extra profit</b></span><span class="bar"><i data-bar="net"></i></span><span class="a" data-out="net2">R10,621</span></div>
 </div>
 <div class="sg-chart">
-<div class="hd"><span>Money built up over 12 months</span><b data-out="payback"></b></div>
+<div class="hd"><span>Money built up over 12 months</span><b data-out="payback">Pays for itself in 3 days a month</b></div>
 <div class="sg-bars" data-bars></div>
 </div>
+<div class="sg-asm"><b>The numbers behind this</b><ul>
+<li><span>Coffee customers a month</span><em data-a="cust">800</em></li>
+<li><span>Come back more often</span><em data-a="back">240 people (30%)</em></li>
+<li><span>Extra paid coffees</span><em data-a="cups">+2 each = 480 a month</em></li>
+<li><span>Average price · cost to make</span><em data-a="price">R38 · R12</em></li>
+<li><span>Free coffees given</span><em data-a="free">1 per 10 stamps = 72 a month</em></li>
+<li><span>Your plan</span><em data-a="plan">R995 a month</em></li>
+</ul></div>
 <p class="sg-fine">An estimate, not a promise. It grows over the first 90 days as members build the habit, then holds steady. Free coffees are counted on every coffee your returning members buy, not only the extra ones.</p>
 </div>
 </div>
@@ -358,6 +398,48 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 </div>
 </section>
 
+<!-- MONTHLY REPORT -->
+<section class="v2-sec" id="report" style="padding-top: 24px">
+<div class="v2-in">
+<div class="v2-head"><span class="v2-kick">Your monthly report</span><h2 class="v2-h2">What we measure for you, every month.</h2><p class="v2-sub">You run the café. We track the numbers and show you whether the programme is paying off.</p></div>
+<div class="glass sg-rep">
+<div class="sg-rep-h"><img src="media/sola-gratia-icon.png" alt="" width="40" height="40"><div><b>Café Sola Gratia</b><span>Monthly loyalty report</span></div></div>
+<div class="sg-rep-t" role="table" aria-label="What the monthly report measures">
+<div class="r hd" role="row"><span role="columnheader">Measurement</span><span role="columnheader">What it tells you</span></div>
+<div class="r" role="row"><b role="cell">New members</b><span role="cell">How many new customers joined the card</span></div>
+<div class="r" role="row"><b role="cell">Returning members</b><span role="cell">How many members came back and bought again</span></div>
+<div class="r" role="row"><b role="cell">Repeat purchase rate</b><span role="cell">The share of members who returned, compared with your rate before launch</span></div>
+<div class="r" role="row"><b role="cell">Stamps issued</b><span role="cell">How busy the programme is, and whether every eligible coffee got its stamp</span></div>
+<div class="r" role="row"><b role="cell">Rewards redeemed</b><span role="cell">How many free coffees were given, and what they cost you</span></div>
+<div class="r" role="row"><b role="cell">Post-reward returns</b><span role="cell">How many customers kept coming after their free coffee</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MANAGED GROWTH -->
+<section class="v2-sec" id="managed" style="padding-top: 24px">
+<div class="v2-in">
+<div class="glass sg-mg">
+<div class="l">
+<span class="v2-kick">Managed Growth</span>
+<h2 class="v2-h2">Want us to manage your customer growth for you?</h2>
+<p class="v2-sub">The card brings customers back. Our team makes sure it keeps happening, month after month, while you run the café.</p>
+<div class="sg-be"><span class="sg-be-n" data-mg="coffees">58</span><p>Growth costs <b>R1,500 more a month</b>. That's covered by just <b><span data-mg="coffees">58</span> extra coffees</b>, about <b><span data-mg="people">29</span> customers coming back <span data-mg="times">twice</span></b>. That's fewer than <span data-mg="per100">4</span> in every 100 of your coffee customers.</p></div>
+<div class="sg-mg-cta"><a class="cta" href="managed-growth">See Managed Growth</a><a class="pill" href="contact#assessment" style="border:1px solid rgba(120,170,235,.28)">Talk to us →</a></div>
+</div>
+<ul class="sg-mg-list">
+<li><span class="sg-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Create monthly customer campaigns</li>
+<li><span class="sg-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Bring inactive customers back</li>
+<li><span class="sg-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Automate reward reminders</li>
+<li><span class="sg-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Run special promotions</li>
+<li><span class="sg-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Review loyalty performance with you monthly</li>
+<li><span class="sg-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Find ways to increase repeat purchases</li>
+</ul>
+</div>
+</div>
+</section>
+
 <!-- STAIRCASE -->
 <section class="v2-sec">
 <div class="v2-in">
@@ -376,7 +458,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 
 </main>
 
-<div class="sg-sticky" data-sticky aria-hidden="true"><span>Extra profit a month</span><b data-out="net3">R0</b></div>
+<div class="sg-sticky" data-sticky aria-hidden="true"><span>Extra profit a month</span><b data-out="net3">R10,621</b></div>
 
 <footer style="padding: 36px 24px; border-top: 1px solid rgba(120,170,235,0.16); background: rgba(11,13,17,0.74)">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 13px; color: #A9BDDF">
@@ -401,12 +483,12 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
   // calculator
   var box=document.querySelector('[data-sg-calc]');
   var s={cust:800,price:38,ret:30,extra:2,cost:12,plan:995};
-  var shown={};
+  var shown={},first=true;
   function R(n){var neg=n<0;n=Math.round(Math.abs(n));return (neg?'−R':'R')+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   function N(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   function count(el,key,to,fmt){
     var from=shown[key]||0;shown[key]=to;var t0=null,d=550;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(to);return}
+    if(first||window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(to);return}
     function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/d);k=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*k);if(k<1)requestAnimationFrame(f)}
     requestAnimationFrame(f);
   }
@@ -434,9 +516,14 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
     out('year',year,R);
     out('cups',cups,N);out('free',free,N);
     out('roi',roi,function(v){return (Math.round(v*10)/10).toFixed(1).replace('.0','')+'×'});
-    out('sales',sales,R);
+    out('sales',sales,R);out('sales2',sales,R);
+    var A=function(k,t){var e=box.querySelector('[data-a="'+k+'"]');if(e)e.textContent=t};
+    A('cust',N(s.cust));A('back',N(back)+' people ('+s.ret+'%)');A('cups','+'+s.extra+' each = '+N(cups)+' a month');A('price','R'+N(s.price)+' · R'+N(s.cost));A('free','1 per 10 stamps = '+N(free)+' a month');A('plan','R'+N(s.plan)+' a month');
     out('make',-make,R);out('freec',-freec,R);out('plan',-s.plan,R);
     bar('sales',sales,sales);bar('make',make,sales);bar('freec',freec,sales);bar('plan',s.plan,sales);bar('net',net,sales);
+    var mgm=s.price-s.cost, mgc=mgm>0?Math.ceil(1500/mgm):0, mgp=Math.ceil(mgc/Math.max(1,s.extra)), mg100=Math.floor(mgp/Math.max(1,s.cust)*100)+1;
+    var MG=function(k,t){document.querySelectorAll('[data-mg="'+k+'"]').forEach(function(e){e.textContent=t})};
+    MG('coffees',N(mgc));MG('people',N(mgp));MG('times',['once','twice','three times','four times'][s.extra-1]||s.extra+' times');MG('per100',mg100);
     var pb=box.querySelector('[data-out="payback"]');
     pb.textContent=payDays>0&&payDays<=30?'Pays for itself in '+payDays+(payDays===1?' day':' days')+' a month':'';
     var max=Math.max.apply(null,cums.map(function(v){return Math.max(v,0)}))||1;
@@ -459,7 +546,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
       s[g.getAttribute('data-pick')]=+b.getAttribute('data-v');calc();
     });
   });
-  calc();
+  calc();first=false;
 
   // phone answer bar while the calculator is on screen
   var st=document.querySelector('[data-sticky]');
