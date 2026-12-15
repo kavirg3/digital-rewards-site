@@ -355,9 +355,26 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 <button type="button" data-v="1">+1</button><button type="button" data-v="2" aria-pressed="true">+2</button><button type="button" data-v="3">+3</button><button type="button" data-v="4">+4</button>
 </div>
 </div>
+<div class="sg-f">
+<div class="lb"><span id="sgAl">Extra visits that add food, a dessert or another drink</span></div>
+<div class="sg-pk" role="group" aria-labelledby="sgAl" data-pick="att">
+<button type="button" data-v="0">0%</button><button type="button" data-v="10">10%</button><button type="button" data-v="20" aria-pressed="true">20%</button><button type="button" data-v="30">30%</button><button type="button" data-v="40">40%</button>
+</div>
+<p class="sg-hint" data-hint-att>96 of the 480 extra visits</p>
+</div>
+<div class="sg-f">
+<div class="lb"><label for="sgS">Average spend on those extras<small>Food, desserts, other drinks</small></label><span class="sg-val">R<input id="sgS" type="number" inputmode="numeric" min="0" max="400" value="60" data-k="xspend"></span></div>
+<input class="sg-range" type="range" min="20" max="200" step="5" value="60" data-k="xspend" aria-label="Average spend on food, desserts and other drinks in rand">
+</div>
 <div class="sg-more">
 <div class="sg-f">
 <div class="lb"><label for="sgK">Cost to make one coffee<small>Beans, milk, cup</small></label><span class="sg-val">R<input id="sgK" type="number" inputmode="numeric" min="0" max="80" value="12" data-k="cost"></span></div>
+</div>
+<div class="sg-f">
+<div class="lb"><label for="sgX">Cost of those extras<small>Share of the price, food and drink</small></label><span class="sg-val"><input id="sgX" type="number" inputmode="numeric" min="0" max="100" value="40" data-k="xcost">%</span></div>
+</div>
+<div class="sg-f">
+<div class="lb"><label for="sgB">Coffees they buy now<small>Each returning customer, a month</small></label><span class="sg-val"><input id="sgB" type="number" inputmode="numeric" min="0" max="30" value="3" data-k="base"></span></div>
 </div>
 <div class="sg-f">
 <div class="lb"><span>Your Digital Rewards plan<small>Already counted in your profit</small></span><span class="sg-val sg-plan">Starter · R995</span></div>
@@ -368,20 +385,22 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 <div class="sg-out" aria-live="polite">
 <div>
 <div class="sg-res-k">Extra profit, every month</div>
-<div class="sg-money"><span data-out="net">R10,621</span><small>/month</small></div>
-<p class="sg-yr">From <b data-out="sales2">R18,240</b> extra coffee sales. This is what's left after making the coffees, the free coffees and your plan. <b data-out="year">R115,836</b> in your first year.</p>
+<div class="sg-money"><span data-out="net">R13,501</span><small>/month</small></div>
+<p class="sg-yr">From <b data-out="sales2">R18,240</b> extra coffee sales and <b data-out="xsales2">R5,760</b> in food, desserts and other drinks. This is what's left after making it all, the free coffees and your plan. <b data-out="year">R147,516</b> in your first year.</p>
 </div>
 <div class="sg-tiles">
 <div class="sg-tile"><b data-out="cups">480</b><span>extra paid coffees a month</span></div>
-<div class="sg-tile"><b data-out="free">72</b><span>free coffees you give away</span></div>
-<div class="sg-tile hot"><b data-out="roi">11.7×</b><span>back for every R1 on your plan</span></div>
+<div class="sg-tile"><b data-out="free">120</b><span>free coffees you give away</span></div>
+<div class="sg-tile hot"><b data-out="roi">R13</b><span>profit for every R1 on your plan, after paying for it</span></div>
 </div>
 <div class="sg-flow">
 <div class="sg-fr in"><span class="t">Extra coffee sales <small>(revenue)</small></span><span class="bar"><i data-bar="sales"></i></span><span class="a" data-out="sales">R18,240</span></div>
+<div class="sg-fr in"><span class="t">Food, desserts, drinks <small>(revenue)</small></span><span class="bar"><i data-bar="xsales"></i></span><span class="a" data-out="xsales">R5,760</span></div>
 <div class="sg-fr out"><span class="t">Making those coffees</span><span class="bar"><i data-bar="make"></i></span><span class="a" data-out="make">−R5,760</span></div>
-<div class="sg-fr out"><span class="t">Free coffees</span><span class="bar"><i data-bar="freec"></i></span><span class="a" data-out="freec">−R864</span></div>
+<div class="sg-fr out"><span class="t">Making the extras</span><span class="bar"><i data-bar="xmake"></i></span><span class="a" data-out="xmake">−R2,304</span></div>
+<div class="sg-fr out"><span class="t">Free coffees</span><span class="bar"><i data-bar="freec"></i></span><span class="a" data-out="freec">−R1,440</span></div>
 <div class="sg-fr out"><span class="t">Your plan</span><span class="bar"><i data-bar="plan"></i></span><span class="a" data-out="plan">−R995</span></div>
-<div class="sg-fr net"><span class="t"><b>Extra profit</b></span><span class="bar"><i data-bar="net"></i></span><span class="a" data-out="net2">R10,621</span></div>
+<div class="sg-fr net"><span class="t"><b>Extra profit</b></span><span class="bar"><i data-bar="net"></i></span><span class="a" data-out="net2">R13,501</span></div>
 </div>
 <div class="sg-chart">
 <div class="hd"><span>Money built up over 12 months</span><b data-out="payback">Pays for itself in 3 days a month</b></div>
@@ -392,10 +411,13 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 <li><span>Come back more often</span><em data-a="back">240 people (30%)</em></li>
 <li><span>Extra paid coffees</span><em data-a="cups">+2 each = 480 a month</em></li>
 <li><span>Average price · cost to make</span><em data-a="price">R38 · R12</em></li>
-<li><span>Free coffees given</span><em data-a="free">1 per 10 stamps = 72 a month</em></li>
+<li><span>Extra visits adding food or more</span><em data-a="att">20% = 96 × R60</em></li>
+<li><span>Cost of those extras</span><em data-a="xcost">40%</em></li>
+<li><span>Coffees each, now → with the card</span><em data-a="base">3 → 5 a month</em></li>
+<li><span>Free coffees given</span><em data-a="free">1 per 10 stamps = 120 a month</em></li>
 <li><span>Your plan</span><em data-a="plan">R995 a month</em></li>
 </ul></div>
-<p class="sg-fine">An estimate, not a promise. It grows over the first 90 days as members build the habit, then holds steady. Free coffees are counted on every coffee your returning members buy, not only the extra ones.</p>
+<p class="sg-fine">An estimate, not a promise. It grows over the first 90 days as members build the habit, then holds steady. Free coffees are counted on every coffee your returning members buy, not only the extra ones. Food, desserts and other drinks are only counted on the extra visits, never on visits they already make.</p>
 </div>
 </div>
 </div>
@@ -479,7 +501,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 
 </main>
 
-<div class="sg-sticky" data-sticky aria-hidden="true"><span>Extra profit a month</span><b data-out="net3">R10,621</b></div>
+<div class="sg-sticky" data-sticky aria-hidden="true"><span>Extra profit a month</span><b data-out="net3">R13,501</b></div>
 
 <footer style="padding: 36px 24px; border-top: 1px solid rgba(120,170,235,0.16); background: rgba(11,13,17,0.74)">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; font-size: 13px; color: #A9BDDF">
@@ -503,7 +525,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 
   // calculator
   var box=document.querySelector('[data-sg-calc]');
-  var s={cust:800,price:38,ret:30,extra:2,cost:12,plan:995};
+  var s={cust:800,price:38,ret:30,extra:2,cost:12,plan:995,att:20,xspend:60,xcost:40,base:3};
   var shown={},first=true;
   function R(n){var neg=n<0;n=Math.round(Math.abs(n));return (neg?'−R':'R')+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   function N(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
@@ -522,26 +544,29 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
     var cups=back*s.extra;
     var sales=cups*s.price;
     var make=cups*s.cost;
-    var free=Math.round(back*(1+s.extra)/10);
+    var xn=Math.round(cups*s.att/100);
+    var xsales=xn*s.xspend;
+    var xmake=xsales*s.xcost/100;
+    var free=Math.round(back*(s.base+s.extra)/10);
     var freec=free*s.cost;
-    var gross=sales-make-freec;
+    var gross=sales-make+xsales-xmake-freec;
     var net=gross-s.plan;
     // ramp over the first 90 days, then steady
     var cum=0,cums=[];
     for(var m=1;m<=12;m++){cum+=gross*Math.min(1,m/3)-s.plan;cums.push(cum)}
     var year=cum;
-    var roi=s.plan>0?gross/s.plan:0;
+    var roi=s.plan>0?net/s.plan:0;
     var perDay=gross/30;
     var payDays=perDay>0?Math.ceil(s.plan/perDay):0;
     out('net',net,R);out('net2',net,R);out('net3',net,R);
     out('year',year,R);
     out('cups',cups,N);out('free',free,N);
-    out('roi',roi,function(v){return (Math.round(v*10)/10).toFixed(1).replace('.0','')+'×'});
-    out('sales',sales,R);out('sales2',sales,R);
+    out('roi',roi,function(v){return R(Math.floor(v))});
+    out('sales',sales,R);out('sales2',sales,R);out('xsales',xsales,R);out('xsales2',xsales,R);
     var A=function(k,t){var e=box.querySelector('[data-a="'+k+'"]');if(e)e.textContent=t};
-    A('cust',N(s.cust));A('back',N(back)+' people ('+s.ret+'%)');A('cups','+'+s.extra+' each = '+N(cups)+' a month');A('price','R'+N(s.price)+' · R'+N(s.cost));A('free','1 per 10 stamps = '+N(free)+' a month');A('plan','R'+N(s.plan)+' a month');
-    out('make',-make,R);out('freec',-freec,R);out('plan',-s.plan,R);
-    bar('sales',sales,sales);bar('make',make,sales);bar('freec',freec,sales);bar('plan',s.plan,sales);bar('net',net,sales);
+    A('cust',N(s.cust));A('back',N(back)+' people ('+s.ret+'%)');A('cups','+'+s.extra+' each = '+N(cups)+' a month');A('price','R'+N(s.price)+' · R'+N(s.cost));A('att',s.att+'% = '+N(xn)+' × R'+N(s.xspend));A('xcost',N(s.xcost)+'%');A('base',N(s.base)+' → '+N(s.base+s.extra)+' a month');A('free','1 per 10 stamps = '+N(free)+' a month');A('plan','R'+N(s.plan)+' a month');
+    out('make',-make,R);out('xmake',-xmake,R);out('freec',-freec,R);out('plan',-s.plan,R);
+    var bm=Math.max(sales,xsales,net,1);bar('sales',sales,bm);bar('xsales',xsales,bm);bar('make',make,bm);bar('xmake',xmake,bm);bar('freec',freec,bm);bar('plan',s.plan,bm);bar('net',net,bm);
     var mgm=s.price-s.cost, mgc=mgm>0?Math.ceil(1500/mgm):0, mgp=Math.ceil(mgc/Math.max(1,s.extra)), mg100=Math.floor(mgp/Math.max(1,s.cust)*100)+1;
     var MG=function(k,t){document.querySelectorAll('[data-mg="'+k+'"]').forEach(function(e){e.textContent=t})};
     MG('coffees',N(mgc));MG('people',N(mgp));MG('times',['once','twice','three times','four times'][s.extra-1]||s.extra+' times');MG('per100',mg100);
@@ -550,6 +575,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
     var max=Math.max.apply(null,cums.map(function(v){return Math.max(v,0)}))||1;
     barsWrap.querySelectorAll('i').forEach(function(el,i){el.style.height=Math.max(2,Math.max(0,cums[i])/max*100)+'%';el.title='Month '+(i+1)+': '+R(cums[i])});
     box.querySelector('[data-hint-ret]').textContent=N(back)+' of your '+N(s.cust)+' coffee customers';
+    box.querySelector('[data-hint-att]').textContent=N(xn)+' of the '+N(cups)+' extra visits';
     box.querySelectorAll('.sg-range').forEach(function(r){var p=(r.value-r.min)/(r.max-r.min)*100;r.style.setProperty('--p',p+'%')});
   }
   box.querySelectorAll('[data-k]').forEach(function(el){
