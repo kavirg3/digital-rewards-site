@@ -174,14 +174,17 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 .sg-mg{position:relative;--c:#9E8BFF;--ring:2px;box-shadow:0 30px 60px -26px rgba(158,139,255,.6);padding:36px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
 .sg-mg .l{display:flex;flex-direction:column;gap:16px}
 .sg-plan{font-size:15px;white-space:nowrap;color:#C9BCFF;border-color:rgba(158,139,255,.4)}
-.sg-be{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:rgba(255,232,31,.07);border:1px solid rgba(255,232,31,.3)}
-.sg-be-n{flex:none;font-size:40px;font-weight:800;line-height:1;color:#FFE81F;text-shadow:0 0 20px rgba(255,232,31,.4);font-variant-numeric:tabular-nums}
-.sg-be p{margin:0;font-size:15px;line-height:1.5;color:#C4D4EE}
-.sg-be b{color:#fff}
 .sg-mg-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 .sg-mg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.sg-mg-list li{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(120,170,235,.12)}
-.sg-tick{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(158,139,255,.18);color:#C9BCFF}
+.sg-mg-list li{display:flex;align-items:flex-start;gap:12px;font-size:16px;font-weight:600;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(120,170,235,.12)}
+.sg-mg-list li div{display:flex;flex-direction:column;gap:3px}.sg-mg-list li b{font-weight:700}
+.sg-mg-list small{font-size:14px;font-weight:400;color:#9FB3D4;line-height:1.4}
+.sg-mg-em{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:17px;line-height:1;background:rgba(255,255,255,.06);border:1px solid rgba(120,170,235,.16)}
+.sg-mgn{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sg-mgn>div{padding:16px;border-radius:16px;background:rgba(255,232,31,.06);border:1px solid rgba(255,232,31,.28)}
+.sg-mgn b{display:block;font-size:34px;font-weight:800;line-height:1;color:#FFE81F;text-shadow:0 0 18px rgba(255,232,31,.35)}
+.sg-mgn span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:#C4D4EE}
+@media (max-width:640px){.sg-mgn{grid-template-columns:1fr}}
 /* staircase */
 /* most important thing – told on their stamp card (option E) */
 .mt-goal{max-width:820px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center}
@@ -526,18 +529,18 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 <div class="glass sg-mg">
 <div class="l">
 <span class="v2-kick">Managed Growth</span>
-<h2 class="v2-h2">Want us to manage your customer growth for you?</h2>
-<p class="v2-sub">The card brings customers back. Our team makes sure it keeps happening, month after month, while you run the café.</p>
-<div class="sg-be"><span class="sg-be-n" data-mg="coffees">58</span><p>Growth costs <b>R1,500 more a month</b>. That's covered by just <b><span data-mg="coffees">58</span> extra coffees</b>, about <b><span data-mg="people">29</span> customers coming back <span data-mg="times">twice</span></b>. That's fewer than <span data-mg="per100">4</span> in every 100 of your coffee customers.</p></div>
-<div class="sg-mg-cta"><a class="cta" href="managed-growth">See Managed Growth</a><a class="pill" href="contact#assessment" style="border:1px solid rgba(120,170,235,.28)">Talk to us →</a></div>
+<h2 class="v2-h2">Your loyalty card, fully managed.</h2>
+<p class="v2-sub">You run the café. We make sure the card keeps bringing customers back, every single month.</p>
+<div class="sg-mgn"><div><b>20</b><span>jobs done for you every month</span></div><div><b>1</b><span>short chat a month. Your only job.</span></div><div><b>R50</b><span>a day. Less than two coffees.</span></div></div>
+<div class="sg-mg-cta"><a class="cta" href="https://wa.me/27732532235?text=Hi%20Kavir%2C%20Caf%C3%A9%20Sola%20Gratia%20would%20like%20you%20to%20manage%20our%20customer%20growth." target="_blank" rel="noopener">Yes, manage it for me</a><a class="pill" href="managed-growth" style="border:1px solid rgba(120,170,235,.28)">See what's included →</a></div>
 </div>
 <ul class="sg-mg-list">
-<li><span class="sg-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Create monthly customer campaigns</li>
-<li><span class="sg-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Bring inactive customers back</li>
-<li><span class="sg-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Automate reward reminders</li>
-<li><span class="sg-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Run special promotions</li>
-<li><span class="sg-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Review loyalty performance with you monthly</li>
-<li><span class="sg-tick" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>Find ways to increase repeat purchases</li>
+<li><span class="sg-mg-em" aria-hidden="true">📣</span><div><b>A new campaign every month</b><small>We write it. You just say yes.</small></div></li>
+<li><span class="sg-mg-em" aria-hidden="true">👋</span><div><b>Quiet customers brought back</b><small>A nudge to anyone who hasn't visited in a while.</small></div></li>
+<li><span class="sg-mg-em" aria-hidden="true">🎁</span><div><b>Reward reminders, sent for you</b><small>Nobody forgets a free coffee they've earned.</small></div></li>
+<li><span class="sg-mg-em" aria-hidden="true">📅</span><div><b>Promotions for slow days</b><small>Planned, sent and tracked from start to finish.</small></div></li>
+<li><span class="sg-mg-em" aria-hidden="true">📊</span><div><b>A monthly report and a short chat</b><small>What worked, what's next, in plain numbers.</small></div></li>
+<li><span class="sg-mg-em" aria-hidden="true">💡</span><div><b>New ideas to grow repeat orders</b><small>We keep testing so the card keeps earning.</small></div></li>
 </ul>
 </div>
 </div>
@@ -633,9 +636,6 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
     var tin=Math.max(1,sales+xsales),sh={make:make,xmake:xmake,freec:freec,plan:s.plan,net:Math.max(0,net)};
     box.querySelectorAll('[data-share]').forEach(function(el){el.style.width=Math.min(100,sh[el.getAttribute('data-share')]/tin*100)+'%'});
     out('intotal',sales+xsales,R);
-    var mgm=s.price-s.cost, mgc=mgm>0?Math.ceil(1500/mgm):0, mgp=Math.ceil(mgc/Math.max(1,s.extra)), mg100=Math.floor(mgp/Math.max(1,s.cust)*100)+1;
-    var MG=function(k,t){document.querySelectorAll('[data-mg="'+k+'"]').forEach(function(e){e.textContent=t})};
-    MG('coffees',N(mgc));MG('people',N(mgp));MG('times',['once','twice','three times','four times'][s.extra-1]||s.extra+' times');MG('per100',mg100);
     var pb=box.querySelector('[data-out="payback"]');
     pb.textContent=payDays>0&&payDays<=30?'Pays for itself in '+payDays+(payDays===1?' day':' days')+' a month':'';
     box.querySelector('[data-paydays]').textContent=payDays>0&&payDays<=30?payDays+(payDays===1?' day':' days'):'—';
