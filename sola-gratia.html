@@ -127,7 +127,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 .sg-sticky.on{transform:none}
 
 /* journey */
-.sg-road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.sg-road{display:grid;grid-template-columns:1fr 1fr 3fr 1fr;gap:16px;position:relative}
 .sg-road:before{content:"";position:absolute;left:6%;right:6%;top:31px;height:2px;background:linear-gradient(90deg,#38BDF8,#9E8BFF,#FFE81F)}
 .sg-st{position:relative;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .sg-st .orb{width:62px;height:62px;font-size:26px}
@@ -136,21 +136,25 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 .sg-st>span:not(.orb):not(.d){color:#A9BDDF;font-size:14px}
 .sg-pushes{display:flex;flex-direction:column;gap:18px;width:100%;margin-top:8px}
 .sg-ph-w{display:flex;flex-direction:column;gap:8px}
-.sg-ph-t{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7FCFEF}
+.sg-ph-t{font-size:10.5px;font-weight:700;line-height:1.3;letter-spacing:.1em;text-transform:uppercase;color:#7FCFEF}
+.sg-wide .sg-pushes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sg-wide .sg-ph-t{min-height:2.6em;display:flex;align-items:flex-end}
 .sg-ph-w.hot .sg-ph-t{color:#FFE81F}
-.sg-ph{padding:7px 7px 0;border-radius:36px 36px 0 0;background:#0d0d0e;border:1.5px solid #2e2e33;border-bottom:0;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+.sg-ph{padding:6px 6px 0;border-radius:36px 36px 0 0;background:#0d0d0e;border:1.5px solid #2e2e33;border-bottom:0;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
 .sg-ph-w.hot .sg-ph{border:2px solid #FFE81F;border-bottom:0}
-.sg-ph .sc{position:relative;border-radius:30px 30px 0 0;overflow:hidden;background:radial-gradient(130% 75% at 30% 8%,#7a5338 0%,#3d2819 42%,#110b08 100%);display:flex;flex-direction:column;align-items:center;padding:42px 8px 38px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Sora,sans-serif}
+.sg-ph .sc{position:relative;border-radius:30px 30px 0 0;overflow:hidden;background:radial-gradient(130% 75% at 30% 8%,#7a5338 0%,#3d2819 42%,#110b08 100%);display:flex;flex-direction:column;align-items:center;padding:38px 6px 36px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Sora,sans-serif}
 .sg-ph .isl{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:78px;height:23px;border-radius:12px;background:#000}
 .sg-ph .dt{font-size:11.5px;font-weight:600;color:rgba(255,244,232,.88)}
-.sg-ph .ck{font-size:50px;font-weight:700;line-height:1;letter-spacing:-.02em;color:rgba(255,244,232,.94);margin-bottom:16px}
-.sg-push{align-self:stretch;display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border-radius:17px;background:rgba(246,244,242,.95);box-shadow:0 10px 24px rgba(0,0,0,.38);color:#111;text-align:left}
-.sg-push img{flex:none;display:block;width:30px;height:30px;border-radius:7px;margin-top:1px}
+.sg-ph .ck{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.02em;color:rgba(255,244,232,.94);margin-bottom:16px}
+.sg-push{align-self:stretch;display:flex;gap:7px;align-items:flex-start;padding:8px;border-radius:15px;background:rgba(246,244,242,.95);box-shadow:0 10px 24px rgba(0,0,0,.38);color:#111;text-align:left}
+.sg-push img{flex:none;display:block;width:24px;height:24px;border-radius:6px;margin-top:1px}
 .sg-push>div{min-width:0;flex:1}
 .sg-push .h{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
-.sg-push strong{font-size:13px;font-weight:600;color:#111}
-.sg-push time{flex:none;font-size:11px;color:#636368}
-.sg-push p{margin:1px 0 0;font-size:13px;line-height:1.32;color:#111}
+.sg-push strong{font-size:12px;font-weight:600;color:#111}
+.sg-push strong{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sg-push time{display:none;flex:none;font-size:10px;color:#636368}
+@media (max-width:900px){.sg-push time{display:block}}
+.sg-push p{margin:1px 0 0;font-size:12px;line-height:1.32;color:#111}
 .sg-rule{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(120,170,235,.16);align-self:flex-start}
 .sg-rule span{font-size:22px}
 .sg-rule p{margin:0;color:#A9BDDF;font-size:15px}
@@ -193,11 +197,17 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 .sg-goal p b{color:#fff}
 
 @media (max-width:1100px){.sg-jobs,.sg-tgts{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1220px){
+ .sg-road{grid-template-columns:1fr 1fr;row-gap:28px}
+ .sg-road:before{display:none}
+ .sg-wide{grid-column:1/-1}
+ .sg-push time{display:block}}
 @media (max-width:900px){
  .sg-calc{grid-template-columns:1fr}
  .sg-out{border-left:0;border-top:1px solid rgba(120,170,235,.14)}
  .sg-band{grid-template-columns:1fr;padding:26px 22px}
  .sg-road{grid-template-columns:1fr 1fr;row-gap:28px}
+ .sg-wide{grid-column:1/-1}
  .sg-road:before{display:none}
  .sg-steps{grid-template-columns:1fr}
  .sg-mg{grid-template-columns:1fr;padding:26px 22px;gap:24px}
@@ -219,6 +229,10 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
  .sg-ring{width:96px;height:96px}
  .sg-ring .pct{font-size:23px}
  .sg-road{grid-template-columns:1fr}
+ .sg-wide .sg-pushes{grid-template-columns:1fr;gap:18px}
+ .sg-wide .sg-ph-t{min-height:0}
+ .sg-push strong,.sg-push p{font-size:14px}
+ .sg-push img{width:30px;height:30px}
  .sg-rep{padding:20px 18px}
  .sg-rep-t .r{grid-template-columns:1fr;gap:2px}
  .sg-rep-t .r.hd{display:none}
@@ -396,7 +410,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 <div class="sg-pushes"><div class="sg-ph-w"><span class="sg-ph-t">When they join</span><div class="sg-ph"><div class="sc"><i class="isl" aria-hidden="true"></i><span class="dt">Tuesday 12 January</span><span class="ck">7:52</span><div class="sg-push"><img src="media/sola-gratia-icon.png" alt="" width="30" height="30"><div><div class="h"><strong>Café Sola Gratia</strong><time>now</time></div><p>Welcome to Café Sola Gratia! ☕ Your first stamp is on the card. 9 more to a free coffee 🎉</p></div></div></div></div></div></div></div>
 <div class="sg-st"><span class="orb" style="color:#7FCFEF" aria-hidden="true">🔁</span><span class="d">Within 30 days</span><b>Comes back</b><span>The visit that matters most. Target: 30%.</span>
 <div class="sg-pushes"><div class="sg-ph-w"><span class="sg-ph-t">Day 14, no visit yet</span><div class="sg-ph"><div class="sc"><i class="isl" aria-hidden="true"></i><span class="dt">Tuesday 26 January</span><span class="ck">10:05</span><div class="sg-push"><img src="media/sola-gratia-icon.png" alt="" width="30" height="30"><div><div class="h"><strong>Café Sola Gratia</strong><time>now</time></div><p>We miss you! 👋 Pop in this week, your next stamp is waiting ☕</p></div></div></div></div></div></div></div>
-<div class="sg-st"><span class="orb" style="color:#9E8BFF" aria-hidden="true">🎁</span><span class="d">By day 90</span><b>Fills the card</b><span>10 stamps, free coffee earned. Target: 20%.</span>
+<div class="sg-st sg-wide"><span class="orb" style="color:#9E8BFF" aria-hidden="true">🎁</span><span class="d">By day 90</span><b>Fills the card</b><span>10 stamps, free coffee earned. Target: 20%.</span>
 <div class="sg-pushes"><div class="sg-ph-w"><span class="sg-ph-t">At 8 stamps</span><div class="sg-ph"><div class="sc"><i class="isl" aria-hidden="true"></i><span class="dt">Tuesday 23 March</span><span class="ck">8:31</span><div class="sg-push"><img src="media/sola-gratia-icon.png" alt="" width="30" height="30"><div><div class="h"><strong>Café Sola Gratia</strong><time>now</time></div><p>So close! 🔥 Only 2 more coffees to your free one ☕☕</p></div></div></div></div></div><div class="sg-ph-w hot"><span class="sg-ph-t">At 10 stamps</span><div class="sg-ph"><div class="sc"><i class="isl" aria-hidden="true"></i><span class="dt">Friday 2 April</span><span class="ck">8:40</span><div class="sg-push"><img src="media/sola-gratia-icon.png" alt="" width="30" height="30"><div><div class="h"><strong>Café Sola Gratia</strong><time>now</time></div><p>🎉 Your free coffee is ready! Show your card at the till ☕</p></div></div></div></div></div><div class="sg-ph-w"><span class="sg-ph-t">Reward not used after 7 days</span><div class="sg-ph"><div class="sc"><i class="isl" aria-hidden="true"></i><span class="dt">Friday 9 April</span><span class="ck">9:15</span><div class="sg-push"><img src="media/sola-gratia-icon.png" alt="" width="30" height="30"><div><div class="h"><strong>Café Sola Gratia</strong><time>now</time></div><p>⏰ Don't forget, your free coffee is still waiting for you ☕</p></div></div></div></div></div></div></div>
 <div class="sg-st"><span class="orb" style="color:#FFE81F" aria-hidden="true">⭐</span><span class="d">After the reward</span><b>Starts again</b><span>A new card, and the habit keeps going.</span>
 <div class="sg-pushes"><div class="sg-ph-w"><span class="sg-ph-t">After the free coffee</span><div class="sg-ph"><div class="sc"><i class="isl" aria-hidden="true"></i><span class="dt">Saturday 10 April</span><span class="ck">11:02</span><div class="sg-push"><img src="media/sola-gratia-icon.png" alt="" width="30" height="30"><div><div class="h"><strong>Café Sola Gratia</strong><time>now</time></div><p>Fresh card, fresh start ✨ 10 more stamps to your next free coffee ☕</p></div></div></div></div></div></div></div>
