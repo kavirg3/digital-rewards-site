@@ -20,7 +20,6 @@
 .sg-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:#EAF3FF;background:rgba(158,139,255,.14);border:1px solid rgba(158,139,255,.35)}
 .sg-logo{display:block;width:min(340px,78%);height:auto;margin:0 0 -4px -6px;filter:drop-shadow(0 0 18px rgba(232,196,110,.28))}
 .sg-cardlogo{display:block;height:46px;width:auto;mix-blend-mode:multiply}
-.sg-push i img{display:block;width:100%;height:100%;border-radius:inherit}
 .sg-hero .lp-pass{background:linear-gradient(170deg,#FBF6EE,#EFE4D3);color:#4A3A22}
 .sg-hero .lp-top span{color:#8C7650;opacity:1}
 .sg-hero .lp-h{color:#3B2E1A}
@@ -135,15 +134,23 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 .sg-st .d{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7FCFEF}
 .sg-st>b{font-size:18px}
 .sg-st>span:not(.orb):not(.d){color:#A9BDDF;font-size:14px}
-.sg-pushes{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:6px}
-.sg-push{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:18px;background:rgba(235,240,255,.1);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 28px -18px rgba(0,0,0,.9);box-sizing:border-box}
-.sg-push i{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:17px;background:#F7F0E7;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.sg-pushes{display:flex;flex-direction:column;gap:18px;width:100%;margin-top:8px}
+.sg-ph-w{display:flex;flex-direction:column;gap:8px}
+.sg-ph-t{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7FCFEF}
+.sg-ph-w.hot .sg-ph-t{color:#FFE81F}
+.sg-ph{padding:7px 7px 0;border-radius:36px 36px 0 0;background:#0d0d0e;border:1.5px solid #2e2e33;border-bottom:0;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+.sg-ph-w.hot .sg-ph{border:2px solid #FFE81F;border-bottom:0}
+.sg-ph .sc{position:relative;border-radius:30px 30px 0 0;overflow:hidden;background:radial-gradient(130% 75% at 30% 8%,#7a5338 0%,#3d2819 42%,#110b08 100%);display:flex;flex-direction:column;align-items:center;padding:42px 8px 38px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Sora,sans-serif}
+.sg-ph .isl{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:78px;height:23px;border-radius:12px;background:#000}
+.sg-ph .dt{font-size:11.5px;font-weight:600;color:rgba(255,244,232,.88)}
+.sg-ph .ck{font-size:50px;font-weight:700;line-height:1;letter-spacing:-.02em;color:rgba(255,244,232,.94);margin-bottom:16px}
+.sg-push{align-self:stretch;display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border-radius:17px;background:rgba(246,244,242,.95);box-shadow:0 10px 24px rgba(0,0,0,.38);color:#111;text-align:left}
+.sg-push img{flex:none;display:block;width:30px;height:30px;border-radius:7px;margin-top:1px}
 .sg-push>div{min-width:0;flex:1}
-.sg-push .h{display:flex;flex-direction:column-reverse;gap:1px}
-.sg-push strong{font-size:13px;color:#fff}
-.sg-push small{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7FCFEF}
-.sg-push p{margin:2px 0 0;font-size:13px;line-height:1.4;color:#DDE6F7}
-.sg-push.hot{background:rgba(255,232,31,.1);border-color:rgba(255,232,31,.35)}
+.sg-push .h{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.sg-push strong{font-size:13px;font-weight:600;color:#111}
+.sg-push time{flex:none;font-size:11px;color:#636368}
+.sg-push p{margin:1px 0 0;font-size:13px;line-height:1.32;color:#111}
 .sg-rule{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(120,170,235,.16);align-self:flex-start}
 .sg-rule span{font-size:22px}
 .sg-rule p{margin:0;color:#A9BDDF;font-size:15px}
@@ -386,13 +393,13 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 <div class="v2-head"><span class="v2-kick">One customer, 90 days</span><h2 class="v2-h2">From first coffee to regular.</h2><p class="v2-sub">At every step, a message lands on their phone's lock screen to bring them back.</p></div>
 <div class="sg-road">
 <div class="sg-st"><span class="orb" style="color:#38BDF8" aria-hidden="true">☕</span><span class="d">Day 1</span><b>Joins at the till</b><span>Invited, card in their phone, first stamp.</span>
-<div class="sg-pushes"><div class="sg-push"><i aria-hidden="true"><img src="media/sola-gratia-icon.png" alt="" width="32" height="32"></i><div><div class="h"><strong>Café Sola Gratia</strong><small>When they join</small></div><p>Welcome to Café Sola Gratia! Your first stamp is on the card. 9 more to a free coffee ☕</p></div></div></div></div>
+<div class="sg-pushes"><div class="sg-ph-w"><span class="sg-ph-t">When they join</span><div class="sg-ph"><div class="sc"><i class="isl" aria-hidden="true"></i><span class="dt">Tuesday 12 January</span><span class="ck">7:52</span><div class="sg-push"><img src="media/sola-gratia-icon.png" alt="" width="30" height="30"><div><div class="h"><strong>Café Sola Gratia</strong><time>now</time></div><p>Welcome to Café Sola Gratia! ☕ Your first stamp is on the card. 9 more to a free coffee 🎉</p></div></div></div></div></div></div></div>
 <div class="sg-st"><span class="orb" style="color:#7FCFEF" aria-hidden="true">🔁</span><span class="d">Within 30 days</span><b>Comes back</b><span>The visit that matters most. Target: 30%.</span>
-<div class="sg-pushes"><div class="sg-push"><i aria-hidden="true"><img src="media/sola-gratia-icon.png" alt="" width="32" height="32"></i><div><div class="h"><strong>Café Sola Gratia</strong><small>Day 14, no visit yet</small></div><p>We miss you! Pop in this week, your next stamp is waiting.</p></div></div></div></div>
+<div class="sg-pushes"><div class="sg-ph-w"><span class="sg-ph-t">Day 14, no visit yet</span><div class="sg-ph"><div class="sc"><i class="isl" aria-hidden="true"></i><span class="dt">Tuesday 26 January</span><span class="ck">10:05</span><div class="sg-push"><img src="media/sola-gratia-icon.png" alt="" width="30" height="30"><div><div class="h"><strong>Café Sola Gratia</strong><time>now</time></div><p>We miss you! 👋 Pop in this week, your next stamp is waiting ☕</p></div></div></div></div></div></div></div>
 <div class="sg-st"><span class="orb" style="color:#9E8BFF" aria-hidden="true">🎁</span><span class="d">By day 90</span><b>Fills the card</b><span>10 stamps, free coffee earned. Target: 20%.</span>
-<div class="sg-pushes"><div class="sg-push"><i aria-hidden="true"><img src="media/sola-gratia-icon.png" alt="" width="32" height="32"></i><div><div class="h"><strong>Café Sola Gratia</strong><small>At 8 stamps</small></div><p>Only 2 more coffees to your free one.</p></div></div><div class="sg-push hot"><i aria-hidden="true"><img src="media/sola-gratia-icon.png" alt="" width="32" height="32"></i><div><div class="h"><strong>Café Sola Gratia</strong><small>At 10 stamps</small></div><p>Your free coffee is ready! Show your card at the till.</p></div></div><div class="sg-push"><i aria-hidden="true"><img src="media/sola-gratia-icon.png" alt="" width="32" height="32"></i><div><div class="h"><strong>Café Sola Gratia</strong><small>Reward not used after 7 days</small></div><p>Don't forget, your free coffee is still waiting for you.</p></div></div></div></div>
+<div class="sg-pushes"><div class="sg-ph-w"><span class="sg-ph-t">At 8 stamps</span><div class="sg-ph"><div class="sc"><i class="isl" aria-hidden="true"></i><span class="dt">Tuesday 23 March</span><span class="ck">8:31</span><div class="sg-push"><img src="media/sola-gratia-icon.png" alt="" width="30" height="30"><div><div class="h"><strong>Café Sola Gratia</strong><time>now</time></div><p>So close! 🔥 Only 2 more coffees to your free one ☕☕</p></div></div></div></div></div><div class="sg-ph-w hot"><span class="sg-ph-t">At 10 stamps</span><div class="sg-ph"><div class="sc"><i class="isl" aria-hidden="true"></i><span class="dt">Friday 2 April</span><span class="ck">8:40</span><div class="sg-push"><img src="media/sola-gratia-icon.png" alt="" width="30" height="30"><div><div class="h"><strong>Café Sola Gratia</strong><time>now</time></div><p>🎉 Your free coffee is ready! Show your card at the till ☕</p></div></div></div></div></div><div class="sg-ph-w"><span class="sg-ph-t">Reward not used after 7 days</span><div class="sg-ph"><div class="sc"><i class="isl" aria-hidden="true"></i><span class="dt">Friday 9 April</span><span class="ck">9:15</span><div class="sg-push"><img src="media/sola-gratia-icon.png" alt="" width="30" height="30"><div><div class="h"><strong>Café Sola Gratia</strong><time>now</time></div><p>⏰ Don't forget, your free coffee is still waiting for you ☕</p></div></div></div></div></div></div></div>
 <div class="sg-st"><span class="orb" style="color:#FFE81F" aria-hidden="true">⭐</span><span class="d">After the reward</span><b>Starts again</b><span>A new card, and the habit keeps going.</span>
-<div class="sg-pushes"><div class="sg-push"><i aria-hidden="true"><img src="media/sola-gratia-icon.png" alt="" width="32" height="32"></i><div><div class="h"><strong>Café Sola Gratia</strong><small>After the free coffee</small></div><p>Your new card is ready. 10 more stamps to your next free coffee.</p></div></div></div></div>
+<div class="sg-pushes"><div class="sg-ph-w"><span class="sg-ph-t">After the free coffee</span><div class="sg-ph"><div class="sc"><i class="isl" aria-hidden="true"></i><span class="dt">Saturday 10 April</span><span class="ck">11:02</span><div class="sg-push"><img src="media/sola-gratia-icon.png" alt="" width="30" height="30"><div><div class="h"><strong>Café Sola Gratia</strong><time>now</time></div><p>Fresh card, fresh start ✨ 10 more stamps to your next free coffee ☕</p></div></div></div></div></div></div></div>
 </div>
 <div class="sg-rule"><span aria-hidden="true">🔕</span><p><b>Never more than 1 message a day or 3 a week.</b> Enough to bring them back, never enough to annoy them.</p></div>
 </div>
