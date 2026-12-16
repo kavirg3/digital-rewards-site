@@ -263,7 +263,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 .sg-c-k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6D4AEF}
 .sg-c-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;padding-bottom:26px;border-bottom:1px solid #E3DDD0;margin-bottom:26px}
 .sg-c-money{font-size:clamp(48px,6.5vw,80px);font-weight:800;letter-spacing:-.035em;line-height:1;margin:8px 0 10px;color:#14112B;font-variant-numeric:tabular-nums}
-.sg-c-money small{font-size:.3em;font-weight:700;color:#6D4AEF;letter-spacing:0;margin-left:6px}
+.sg-c-money small{display:block;font-size:clamp(16px,1.7vw,20px);font-weight:700;color:#6D4AEF;letter-spacing:0;line-height:1.3;margin:10px 0 0}
 .sg-c-say{margin:0;font-size:16px;line-height:1.6;color:#4C4766}
 .sg-c-say b{color:#14112B}
 .sg-c-stats{display:grid;gap:10px}
@@ -563,7 +563,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 
 <div class="sg-c" data-sg-calc>
 <div class="sg-c-hero" aria-live="polite">
-<div><div class="sg-c-k">Your return on the card</div><div class="sg-c-money"><span data-out="roi">R7.90</span><small>back for every R1</small></div><p class="sg-c-say">Your free coffees cost you <b data-out="freec2">R2,016</b> a month. The <b data-out="regs2">240</b> members who come back more bring <b data-out="gain2">R15,936</b> extra profit. That leaves <b data-out="net4">R13,920</b> a month.</p></div>
+<div><div class="sg-c-k">Your return on the card</div><div class="sg-c-money"><span data-out="pf">R95</span><small>profit from every free coffee you give</small></div><p class="sg-c-say"><b data-out="free2">168</b> free coffees cost you <b data-out="freec2">R2,016</b> a month. They bring back <b data-out="gain2">R15,936</b>.</p></div>
 <div class="sg-c-stats">
 <div class="sg-c-stat hot"><span>Extra profit a month</span><b data-out="net">R13,920</b></div>
 <div class="sg-c-stat"><span>Each sign-up is worth</span><b><span data-out="per">R35</span><small class="sg-pm">/month</small></b></div>
@@ -607,7 +607,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 <div class="sg-fn-r"><span>Free coffees cost you</span><div class="bar"><i data-roi="cost"></i></div><b data-out="freec">R2,016</b></div>
 <div class="sg-fn-r"><span>Extra profit they bring</span><div class="bar"><i data-roi="gain"></i></div><b data-out="gain">R15,936</b></div>
 </div>
-<div class="sg-roi-x">Every <b>R1</b> of free coffee brings back <b data-out="roi2">R7.90</b></div>
+<div class="sg-roi-x">Every free coffee you give brings back <b data-out="pf2">R95</b> profit</div>
 <div class="sg-c-two"><div><b data-out="free">168</b>free coffees a month</div><div><b data-out="cups">480</b>extra paid coffees a month</div></div>
 </div>
 </div>
@@ -697,7 +697,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
     if(!/^[0-9a-f]{12}$/.test(id||'')){id='';for(var i=0;i<12;i++)id+=Math.floor(Math.random()*16).toString(16);t0=Date.now();try{sessionStorage.setItem('dr-visit'+location.pathname,id);sessionStorage.setItem('dr-visit-t0'+location.pathname,t0)}catch(e){}}
     var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
     logBody={visit:id,t0:t0||Date.now(),page:location.pathname,label:'Café Sola Gratia',device:matchMedia('(max-width:700px)').matches?'phone':'desktop',from:ref===location.hostname?'':ref,
-      values:s,result:last,say:N(s.cust)+' customers · '+s.join+'% join · '+s.act+'% back more · +'+s.extra+' · R'+N(s.price)+' coffee → '+R(last.net)+' a month, R'+last.roi+' per R1'};
+      values:s,result:last,say:N(s.cust)+' customers · '+s.join+'% join · '+s.act+'% back more · +'+s.extra+' · R'+N(s.price)+' coffee → '+R(last.net)+' a month, '+R(last.pf)+' per free coffee'};
     clearTimeout(logT);logT=setTimeout(logSend,1500);
   }
   window.addEventListener('pagehide',logSend);
@@ -731,11 +731,11 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
   su.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setJoin(+b.getAttribute('data-j'));calc();log()});
   function calc(){
     var m=model(s.join);
-    var roi=m.freec>0?m.gain/m.freec:0;
+    var pf=m.free>0?m.gain/m.free:0;
     var per=m.mem?m.net/m.mem:0;
     var year=m.net*(1/3+2/3+1+9);                     // ramps up over the first 3 months, then steady
-    last={net:Math.round(m.net),roi:Math.round(roi*100)/100,per:Math.round(per),year:Math.round(year),members:m.mem,regulars:m.regs,cups:m.cups,free:m.free};
-    out('roi',roi,R2);out('roi2',roi,R2);
+    last={net:Math.round(m.net),pf:Math.round(pf),per:Math.round(per),year:Math.round(year),members:m.mem,regulars:m.regs,cups:m.cups,free:m.free};
+    out('pf',pf,R);out('pf2',pf,R);out('free2',m.free,N);
     out('net',m.net,R);out('net3',m.net,R);out('net4',m.net,R);
     out('per',per,R);out('per10',per*10,R);out('year',year,R);
     out('gain',m.gain,R);out('gain2',m.gain,R);out('freec',-m.freec,R);out('freec2',m.freec,R);
