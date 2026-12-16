@@ -344,6 +344,15 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 .zo-when i{font-style:normal}
 .zo-end{margin:0;font-family:"Instrument Serif",Georgia,serif;font-size:26px;color:#F3E3BC}
 @media (max-width:820px){.zo-day{grid-template-columns:1fr}.zo-note{padding:22px 20px}.zo-sign a{margin-left:0}}
+/* Dashboard link in Zoe's day (option D, 16 Dec) – goes to /zoe, which the proxy sends on to her current dashboard */
+.zo-day>div>span:not(.zo-when){font-size:14.5px;line-height:1.55;color:#A9BBD3}
+.zo-dlink{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:#7FE0A8;text-decoration:none}
+.zo-dash{margin-top:16px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:22px 26px;border-color:rgba(226,196,126,.3)!important}
+.zo-dash .zo-dic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(226,196,126,.12);border:1px solid rgba(226,196,126,.3)}
+.zo-dash small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#C9B184}
+.zo-dash strong{display:block;margin:2px 0 4px;font-size:22px;color:#F3E3BC;font-weight:700;word-break:break-all}
+.zo-dash p{margin:0;font-size:14.5px;color:#A9BBD3}
+@media (max-width:820px){.zo-dash{grid-template-columns:1fr;gap:14px;padding:20px}}
 /* 90-day scorecard (option C, 16 Dec) – card colour = logo background #F6EFE6 so the logo blends in */
 .tC{display:flex;justify-content:center}
 .tC-card{width:min(860px,100%);padding:34px 38px 30px;border-radius:24px;background:#F6EFE6;color:#4A3A22;box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(176,140,70,.25);box-sizing:border-box}
@@ -484,9 +493,10 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 <div class="v2-head"><span class="v2-kick">Zoe's day with the card</span><h2 class="v2-h2">A few minutes a day is all it takes.</h2></div>
 <div class="zo-day">
 <div class="glass"><span class="zo-when"><i>☕</i>At the till, every customer</span><b>Invite and stamp</b><span>Ask them to join, then stamp their coffee. About 20 seconds, and it becomes second nature within a week.</span></div>
-<div class="glass"><span class="zo-when"><i>🌅</i>Each morning, 2 minutes</span><b>Check yesterday</b><span>Look at yesterday's sign-ups and stamps. Did everyone who bought a coffee get their stamp?</span></div>
-<div class="glass"><span class="zo-when"><i>📅</i>Once a week, 10 minutes</span><b>See who came back</b><span>Check who returned and who claimed a free coffee. Share the wins with the team so everyone keeps inviting.</span></div>
+<div class="glass"><span class="zo-when"><i>🌅</i>Each morning, 2 minutes</span><b>Check yesterday</b><span>Look at yesterday's sign-ups and stamps. Did everyone who bought a coffee get their stamp?</span><a class="zo-dlink" href="zoe">Open your dashboard →</a></div>
+<div class="glass"><span class="zo-when"><i>📅</i>Once a week, 10 minutes</span><b>See who came back</b><span>Check who returned and who claimed a free coffee. Share the wins with the team so everyone keeps inviting.</span><a class="zo-dlink" href="zoe">Open your dashboard →</a></div>
 </div>
+<div class="glass zo-dash"><span class="zo-dic" aria-hidden="true">📊</span><div><small>Your live dashboard</small><strong>digitalrewards.co.za/zoe</strong><p>Save it to your phone: open it, tap Share, then Add to Home Screen.</p></div><a class="cta" href="zoe">Open it now →</a></div>
 </div>
 </section>
 
