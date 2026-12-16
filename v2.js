@@ -1,4 +1,30 @@
 /* Digital Rewards v2 – extra behaviour on top of site.js */
+/* Calculator numbers → proxy calc-logs (16 Dec 2026). One random code per tab, nothing personal.
+   Sent once the visitor stops changing numbers for 1.5 s, and on leaving the page. */
+window.drCalcLog = (function () {
+  var t = null, body = null;
+  var ep = function () { return (window.DR_CONFIG && window.DR_CONFIG.calcEndpoint) || ""; };
+  var send = function () {
+    if (!body || !ep()) return;
+    var b = body; body = null;
+    try { fetch(ep(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b), keepalive: true }).catch(function () {}); } catch (e) {}
+  };
+  window.addEventListener("pagehide", send);
+  return function (label, values, result, say) {
+    var id = "", t0 = 0;
+    try { id = sessionStorage.getItem("dr-visit" + location.pathname) || ""; t0 = +sessionStorage.getItem("dr-visit-t0" + location.pathname); } catch (e) {}
+    if (!/^[0-9a-f]{12}$/.test(id)) {
+      id = ""; for (var i = 0; i < 12; i++) id += Math.floor(Math.random() * 16).toString(16);
+      t0 = Date.now();
+      try { sessionStorage.setItem("dr-visit" + location.pathname, id); sessionStorage.setItem("dr-visit-t0" + location.pathname, String(t0)); } catch (e) {}
+    }
+    var ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+    body = { visit: id, t0: t0 || Date.now(), page: location.pathname, label: label, values: values, result: result, say: say,
+      device: window.matchMedia && matchMedia("(max-width:700px)").matches ? "phone" : "desktop", from: ref === location.hostname ? "" : ref };
+    clearTimeout(t); t = setTimeout(send, 1500);
+  };
+})();
+
 (function () {
   var $all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var num = function (n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
@@ -68,8 +94,13 @@
       try { sessionStorage.setItem("dr-calc", txt); } catch (e) {}
       try { document.dispatchEvent(new CustomEvent("dr-calc")); } catch (e) {}
     };
-    box.addEventListener("input", function () { report(); remember(); });
-    box.addEventListener("click", function (e) { if (e.target.closest("[data-roi-pick] button")) { report(); remember(); } });
+    var keep = function () {
+      var kept = Math.round(v.cust * v.share / 100), month = kept * v.spend * v.visits;
+      window.drCalcLog("Profit calculator", { cust: v.cust, spend: v.spend, share: v.share, visits: v.visits }, { month: month, year: month * 12 },
+        num(v.cust) + " customers · " + rand(v.spend) + " spend · " + v.share + "% back · +" + v.visits + " → " + rand(month) + " a month");
+    };
+    box.addEventListener("input", function () { report(); remember(); keep(); });
+    box.addEventListener("click", function (e) { if (e.target.closest("[data-roi-pick] button")) { report(); remember(); keep(); } });
     run(null);
   });
 
@@ -253,14 +284,19 @@
     Array.prototype.forEach.call(btns, function (b) {
       b.addEventListener("click", function () {
         Array.prototype.forEach.call(btns, function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on ? "true" : "false"); });
-        st[key] = +b.getAttribute(attr); render();
+        st[key] = +b.getAttribute(attr); render(); keep();
       });
     });
   };
   group("[data-goal]", "goal", "data-goal");
   group("[data-fee]", "fee", "data-fee");
   var pace = root.querySelector("[data-apc-pace]");
-  if (pace) pace.addEventListener("input", function () { st.pace = +pace.value; render(); });
+  var keep = function () {
+    var per = st.fee * (OWN + BK) / 2, need = Math.ceil(st.goal / per);
+    window.drCalcLog("Area partner earnings", { goal: st.goal, pace: st.pace, fee: st.fee }, { per: Math.round(per), need: need, months: Math.ceil(need / st.pace) },
+      R(st.goal) + " a month goal · " + st.pace + " clients a month · " + (st.fee === 2495 ? "Growth" : "Starter") + " → " + need + " clients in " + Math.ceil(need / st.pace) + " months");
+  };
+  if (pace) pace.addEventListener("input", function () { st.pace = +pace.value; render(); keep(); });
   render();
 })();
 

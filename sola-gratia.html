@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="styles.css?v=202611281200">
-<link rel="stylesheet" href="v2.css?v=202611281200">
+<link rel="stylesheet" href="styles.css?v=202612161200">
+<link rel="stylesheet" href="v2.css?v=202612161200">
 <style>
 /* Café Sola Gratia success plan – parts on top of styles.css + v2.css (prefix sg-) */
 .sg-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:600;color:#EAF3FF;background:rgba(158,139,255,.14);border:1px solid rgba(158,139,255,.35)}
@@ -595,6 +595,18 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
   var box=document.querySelector('[data-sg-calc]');
   var s={cust:800,price:38,ret:30,extra:2,cost:12,plan:995,att:20,xspend:60,xcost:40,base:3};
   var shown={},first=true;
+  // save the numbers they try (proxy calc-logs; nothing personal) — once they stop for 1.5 s
+  var last={},logT=null,logBody=null;
+  function logSend(){if(!logBody)return;var b=logBody;logBody=null;try{fetch('https://sentiv-proxy-production.up.railway.app/api/rewards/calc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){})}catch(e){}}
+  function log(){
+    var id,t0;try{id=sessionStorage.getItem('dr-visit'+location.pathname);t0=+sessionStorage.getItem('dr-visit-t0'+location.pathname)}catch(e){}
+    if(!/^[0-9a-f]{12}$/.test(id||'')){id='';for(var i=0;i<12;i++)id+=Math.floor(Math.random()*16).toString(16);t0=Date.now();try{sessionStorage.setItem('dr-visit'+location.pathname,id);sessionStorage.setItem('dr-visit-t0'+location.pathname,t0)}catch(e){}}
+    var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+    logBody={visit:id,t0:t0||Date.now(),page:location.pathname,label:'Café Sola Gratia',device:matchMedia('(max-width:700px)').matches?'phone':'desktop',from:ref===location.hostname?'':ref,
+      values:s,result:last,say:N(s.cust)+' customers · R'+N(s.price)+' coffee · '+s.ret+'% back · +'+s.extra+' visits → '+R(last.net)+' a month'};
+    clearTimeout(logT);logT=setTimeout(logSend,1500);
+  }
+  window.addEventListener('pagehide',logSend);
   function R(n){var neg=n<0;n=Math.round(Math.abs(n));return (neg?'−R':'R')+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   function N(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   function count(el,key,to,fmt){
@@ -622,6 +634,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
     var cum=0,cums=[];
     for(var m=1;m<=12;m++){cum+=gross*Math.min(1,m/3)-s.plan;cums.push(cum)}
     var year=cum;
+    last={net:Math.round(net),year:Math.round(year),cups:cups,free:free,sales:Math.round(sales),xsales:Math.round(xsales)};
     var roi=s.plan>0?net/s.plan:0;
     var perDay=gross/30;
     var payDays=perDay>0?Math.ceil(s.plan/perDay):0;
@@ -650,14 +663,14 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
       var k=el.getAttribute('data-k');var v=parseFloat(el.value);if(isNaN(v))return;
       s[k]=v;
       box.querySelectorAll('[data-k="'+k+'"]').forEach(function(o){if(o!==el)o.value=v});
-      calc();
+      calc();log();
     });
   });
   box.querySelectorAll('[data-pick]').forEach(function(g){
     g.addEventListener('click',function(e){
       var b=e.target.closest('button');if(!b)return;
       g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-      s[g.getAttribute('data-pick')]=+b.getAttribute('data-v');calc();
+      s[g.getAttribute('data-pick')]=+b.getAttribute('data-v');calc();log();
     });
   });
   calc();first=false;

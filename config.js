@@ -17,6 +17,8 @@ window.DR_CONFIG = {
   cardBriefEndpoint: "https://sentiv-proxy-production.up.railway.app/api/rewards/card-brief",
   // Where a client's private live dashboard (my-card.html) reads its numbers.
   clientDashEndpoint: "https://sentiv-proxy-production.up.railway.app/api/rewards/dash",
+  // Where the calculators save the numbers visitors try (no personal details).
+  calcEndpoint: "https://sentiv-proxy-production.up.railway.app/api/rewards/calc",
   // Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX"
   ga4: "G-V5GFM1ZWYL",
   // Meta Pixel ID, e.g. "123456789012345"
