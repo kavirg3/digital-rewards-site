@@ -167,13 +167,22 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 .sg-rule p{margin:0;color:#A9BDDF;font-size:15px}
 .sg-rule b{color:#fff}
 
-/* monthly report */
-.sg-rep{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.sg-rep .glass{position:relative;padding:24px;display:flex;flex-direction:column;gap:10px}
-.sg-rep .orb{width:48px;height:48px;font-size:22px}
-.sg-rep h3{margin:0;font-size:18px;font-weight:800}
-.sg-rep p{margin:0;font-size:15px;color:#C4D4EE;line-height:1.5}
-@media (max-width:900px){.sg-rep{grid-template-columns:1fr 1fr}}
+/* monthly report = option A "the report itself" (16 Dec) */
+.sg-rpA{display:flex;justify-content:center}
+.sg-rpA-card{width:min(900px,100%);padding:34px 38px 26px;border-radius:24px;background:#F6EFE6;color:#4A3A22;box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(176,140,70,.25);box-sizing:border-box}
+.sg-rpA-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:18px;border-bottom:1.5px solid rgba(176,140,70,.35)}
+.sg-rpA-top small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A27C33}
+.sg-rpA-top h3{margin:6px 0 0;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:40px;line-height:1;color:#3B2E1A}
+.sg-rpA-top img{height:52px;width:auto}
+.sg-rpA-row{display:grid;grid-template-columns:44px 1fr 150px;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(176,140,70,.2)}
+.sg-rpA-row:last-of-type{border-bottom:0}
+.sg-rpA-ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(226,196,126,.25);box-shadow:inset 0 0 0 1px rgba(176,140,70,.35)}
+.sg-rpA-row b{display:block;font-size:17px;font-weight:800;color:#3B2E1A}
+.sg-rpA-row p{margin:2px 0 0;font-size:14.5px;line-height:1.45;color:#6B5634}
+.sg-rpA-spark{width:150px;height:40px}
+.sg-rpA-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:16px;border-top:1.5px solid rgba(176,140,70,.35);font-size:13.5px;color:#8C7650}
+.sg-rpA-foot b{color:#3B2E1A}
+@media (max-width:640px){.sg-rpA-card{padding:24px 18px}.sg-rpA-top h3{font-size:30px}.sg-rpA-top img{height:40px}.sg-rpA-row{grid-template-columns:40px 1fr}.sg-rpA-spark{display:none}}
 /* managed growth */
 .sg-mg{position:relative;--c:#9E8BFF;--ring:2px;box-shadow:0 30px 60px -26px rgba(158,139,255,.6);padding:36px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
 .sg-mg .l{display:flex;flex-direction:column;gap:16px}
@@ -251,8 +260,6 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
  .sg-wide .sg-ph-t{min-height:0}
  .sg-push strong,.sg-push p{font-size:14px}
  .sg-push img{width:30px;height:30px}
- .sg-rep{grid-template-columns:1fr}
- .sg-rep .glass{padding:20px}
  .sg-asm ul{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.sg-bars i,.sg-fr .bar i{transition:none}}
@@ -601,16 +608,17 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 
 <!-- MONTHLY REPORT -->
 <section class="v2-sec" id="report" style="padding-top: 24px">
-<div class="v2-in">
-<div class="v2-head"><span class="v2-kick">Your monthly report</span><h2 class="v2-h2">What we measure for you, every month.</h2><p class="v2-sub">You run the card, Zoe. We track the numbers and send them to you every month, so you can see your work paying off.</p></div>
-<div class="v2-tiles sg-rep" role="list" aria-label="What the monthly report measures">
-<div class="glass" role="listitem" style="--c:#38BDF8"><span class="orb" style="color:#38BDF8" aria-hidden="true">🙋</span><h3>New members</h3><p>How many new customers joined the card</p></div>
-<div class="glass" role="listitem" style="--c:#7FCFEF"><span class="orb" style="color:#7FCFEF" aria-hidden="true">🔁</span><h3>Returning members</h3><p>How many members came back and bought again</p></div>
-<div class="glass" role="listitem" style="--c:#9E8BFF"><span class="orb" style="color:#9E8BFF" aria-hidden="true">📈</span><h3>Repeat purchase rate</h3><p>The share of members who returned, compared with your rate before launch</p></div>
-<div class="glass" role="listitem" style="--c:#FFE81F"><span class="orb" style="color:#FFE81F" aria-hidden="true">☕</span><h3>Stamps issued</h3><p>How busy the programme is, and whether every eligible coffee got its stamp</p></div>
-<div class="glass" role="listitem" style="--c:#FF7A90"><span class="orb" style="color:#FF7A90" aria-hidden="true">🎁</span><h3>Rewards redeemed</h3><p>How many free coffees were given, and what they cost you</p></div>
-<div class="glass" role="listitem" style="--c:#7042FA"><span class="orb" style="color:#7042FA" aria-hidden="true">💜</span><h3>Post-reward returns</h3><p>How many customers kept coming after their free coffee</p></div>
-</div>
+<div class="v2-in"><div class="v2-head"><span class="v2-kick">Your monthly report</span><h2 class="v2-h2">What our platform will measure for you, <span class="v2-v">every month.</span></h2><p class="v2-sub">You run the card, Zoe. Our platform tracks the numbers and sends them to you every month, so you can see your work paying off.</p></div>
+<div class="sg-rpA"><div class="sg-rpA-card">
+<div class="sg-rpA-top"><div><small>Monthly report · Café Sola Gratia</small><h3>Your month in six numbers</h3></div><img src="media/sola-gratia-logo.webp" alt="Café Sola Gratia"></div>
+<div class="sg-rpA-row"><span class="sg-rpA-ic" aria-hidden="true">🙋</span><div><b>New members</b><p>How many new customers joined the card</p></div><svg viewBox="0 0 150 40" class="sg-rpA-spark" aria-hidden="true"><defs><linearGradient id="sgrp1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8913F" stop-opacity=".35"/><stop offset="1" stop-color="#B8913F" stop-opacity="0"/></linearGradient></defs><path d="M0 34 L25 30 L50 31 L75 22 L100 18 L125 12 L150 6 L150 40 L0 40Z" fill="url(#sgrp1)"/><path d="M0 34 L25 30 L50 31 L75 22 L100 18 L125 12 L150 6" fill="none" stroke="#B8913F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="sg-rpA-row"><span class="sg-rpA-ic" aria-hidden="true">🔁</span><div><b>Returning members</b><p>How many members came back and bought again</p></div><svg viewBox="0 0 150 40" class="sg-rpA-spark" aria-hidden="true"><defs><linearGradient id="sgrp2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8913F" stop-opacity=".35"/><stop offset="1" stop-color="#B8913F" stop-opacity="0"/></linearGradient></defs><path d="M0 32 L25 33 L50 26 L75 24 L100 17 L125 15 L150 9 L150 40 L0 40Z" fill="url(#sgrp2)"/><path d="M0 32 L25 33 L50 26 L75 24 L100 17 L125 15 L150 9" fill="none" stroke="#B8913F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="sg-rpA-row"><span class="sg-rpA-ic" aria-hidden="true">📈</span><div><b>Repeat purchase rate</b><p>The share of members who returned, compared with your rate before launch</p></div><svg viewBox="0 0 150 40" class="sg-rpA-spark" aria-hidden="true"><defs><linearGradient id="sgrp3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8913F" stop-opacity=".35"/><stop offset="1" stop-color="#B8913F" stop-opacity="0"/></linearGradient></defs><path d="M0 30 L25 28 L50 24 L75 23 L100 16 L125 14 L150 10 L150 40 L0 40Z" fill="url(#sgrp3)"/><path d="M0 30 L25 28 L50 24 L75 23 L100 16 L125 14 L150 10" fill="none" stroke="#B8913F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="sg-rpA-row"><span class="sg-rpA-ic" aria-hidden="true">☕</span><div><b>Stamps issued</b><p>How busy the programme is, and whether every eligible coffee got its stamp</p></div><svg viewBox="0 0 150 40" class="sg-rpA-spark" aria-hidden="true"><defs><linearGradient id="sgrp4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8913F" stop-opacity=".35"/><stop offset="1" stop-color="#B8913F" stop-opacity="0"/></linearGradient></defs><path d="M0 28 L25 22 L50 26 L75 16 L100 19 L125 10 L150 8 L150 40 L0 40Z" fill="url(#sgrp4)"/><path d="M0 28 L25 22 L50 26 L75 16 L100 19 L125 10 L150 8" fill="none" stroke="#B8913F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="sg-rpA-row"><span class="sg-rpA-ic" aria-hidden="true">🎁</span><div><b>Rewards redeemed</b><p>How many free coffees were given, and what they cost you</p></div><svg viewBox="0 0 150 40" class="sg-rpA-spark" aria-hidden="true"><defs><linearGradient id="sgrp5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8913F" stop-opacity=".35"/><stop offset="1" stop-color="#B8913F" stop-opacity="0"/></linearGradient></defs><path d="M0 36 L25 34 L50 28 L75 27 L100 20 L125 18 L150 12 L150 40 L0 40Z" fill="url(#sgrp5)"/><path d="M0 36 L25 34 L50 28 L75 27 L100 20 L125 18 L150 12" fill="none" stroke="#B8913F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="sg-rpA-row"><span class="sg-rpA-ic" aria-hidden="true">💜</span><div><b>Post-reward returns</b><p>How many customers kept coming after their free coffee</p></div><svg viewBox="0 0 150 40" class="sg-rpA-spark" aria-hidden="true"><defs><linearGradient id="sgrp6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8913F" stop-opacity=".35"/><stop offset="1" stop-color="#B8913F" stop-opacity="0"/></linearGradient></defs><path d="M0 33 L25 31 L50 27 L75 20 L100 21 L125 14 L150 11 L150 40 L0 40Z" fill="url(#sgrp6)"/><path d="M0 33 L25 31 L50 27 L75 20 L100 21 L125 14 L150 11" fill="none" stroke="#B8913F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="sg-rpA-foot"><span>Sent to you <b>every month</b>, with a short chat about what's next</span><span>Prepared by Digital Rewards</span></div>
+</div></div>
 </div>
 </section>
 
