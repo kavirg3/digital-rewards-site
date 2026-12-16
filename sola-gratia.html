@@ -41,12 +41,34 @@
 .sg-x span.no{text-decoration:line-through;opacity:.6}
 .sg-x span.yes{background:rgba(255,232,31,.1);color:#FFE81F;box-shadow:inset 0 0 0 1px rgba(255,232,31,.4)}
 .sg-x span.yes b{color:#FFE81F}
-.sg-jobs{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.sg-job{position:relative;padding:22px 20px;display:flex;flex-direction:column;gap:14px}
-.sg-job .orb{width:52px;height:52px}
-.sg-job .num{position:absolute;top:16px;right:18px;font-size:44px;font-weight:800;line-height:1;color:rgba(255,255,255,.07)}
-.sg-job b{font-size:16px;line-height:1.3}
-.sg-job span{color:#A9BDDF;font-size:14px}
+/* Five habits = option E spotlight (16 Dec) */
+/* E */
+.hbE{display:grid;grid-template-columns:1fr 1.35fr;gap:22px;align-items:stretch}
+.hbE-tabs{display:flex;flex-direction:column;gap:8px}
+.hbE-tab{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);overflow:hidden;transition:all .25s}
+.hbE-tab b{font-size:15px;color:#A9BDDF;font-weight:600;transition:color .25s}
+.hbE-n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#8FA3C6;border:1px solid rgba(255,255,255,.14);flex:none;transition:all .25s}
+.hbE-tab.on{background:color-mix(in srgb,var(--c) 9%,transparent);border-color:color-mix(in srgb,var(--c) 40%,transparent)}
+.hbE-tab.on b{color:#fff}.hbE-tab.on .hbE-n{background:var(--c);color:#03050D;border-color:var(--c);box-shadow:0 0 14px var(--c)}
+.hbE-p{position:absolute;left:0;bottom:0;height:2px;width:100%}.hbE-p i{display:block;height:100%;width:0;background:var(--c)}
+.hbE-tab.on .hbE-p i{animation:hbEp 5s linear forwards}.hbE.hold .hbE-tab.on .hbE-p i{animation-play-state:paused}
+@keyframes hbEp{to{width:100%}}
+.hbE-panel{position:relative;padding:30px 32px;min-height:380px}
+.hbE-pane{display:none;flex-direction:column;gap:18px;animation:hbEf .4s ease}.hbE-pane.on{display:flex}
+@keyframes hbEf{from{opacity:0;transform:translateY(6px)}}
+.hbE-top{display:flex;gap:18px;align-items:center}.hbE-top .orb.big{width:68px;height:68px}.hbE-top .neon{width:28px;height:28px}
+.hbE-k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hbE-pane h3{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.15;letter-spacing:-.01em}
+.hbE-d{margin:0;color:#C4D4EE;font-size:16px}
+.hbE-say{padding:18px 20px;border-radius:16px;background:color-mix(in srgb,var(--c) 8%,rgba(255,255,255,.02));border-left:3px solid var(--c)}
+.hbE-say small,.hbE-foot small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8FA3C6;margin-bottom:6px}
+.hbE-say p{margin:0;font-size:18px;color:#fff;font-weight:600;line-height:1.4}
+.hbE-foot{margin-top:auto;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;padding-top:16px;border-top:1px dashed rgba(255,255,255,.12)}
+.hbE-foot span{color:#A9BDDF;font-size:14px}
+.hbE-tg{text-align:right}.hbE-tg em{display:block;font-style:normal;font-size:38px;font-weight:800;line-height:1;text-shadow:0 0 22px currentColor}.hbE-tg small{margin:4px 0 0!important;letter-spacing:.02em!important;text-transform:none!important;font-weight:500!important}
+@media (max-width:1100px){.hbE{grid-template-columns:1fr}.hbE-tabs{flex-direction:row}.hbE-tab{flex:1;justify-content:center;padding:12px 6px}.hbE-tab b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hbE-panel{min-height:0}}
+@media (max-width:760px){.hbE-panel{padding:22px 20px;min-height:0}.hbE-foot{grid-template-columns:1fr}.hbE-tg{text-align:left}}
+@media (prefers-reduced-motion:reduce){.hbE-tab.on .hbE-p i{animation:none;width:100%}.hbE-pane{animation:none}}
 .sg-tgts{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .sg-tgt{position:relative;padding:24px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
 .sg-ring{position:relative;width:118px;height:118px}
@@ -212,7 +234,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 .mtE-call .c3:before{left:auto;right:22px}
 .mtE-call .c3 b{color:#8A5E00}
 
-@media (max-width:1100px){.sg-jobs,.sg-tgts{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1100px){.sg-tgts{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:1220px){
  .sg-road{grid-template-columns:1fr 1fr;row-gap:28px}
  .sg-road:before{display:none}
@@ -236,8 +258,8 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
  header .pill{display:none}
  .sg-pk button{min-width:0}
  header .cta{margin-left:0!important}
- .sg-jobs,.sg-tgts{grid-template-columns:1fr 1fr}
- .sg-job:last-child,.sg-tgt:last-child{grid-column:1/-1}
+ .sg-tgts{grid-template-columns:1fr 1fr}
+ .sg-tgt:last-child{grid-column:1/-1}
  .sg-in,.sg-out{padding:22px 18px}
  .sg-tiles{grid-template-columns:1fr 1fr}
  .sg-tiles .sg-tile:last-child{grid-column:1/-1}
@@ -433,12 +455,7 @@ input[type=range].sg-range{-webkit-appearance:none;appearance:none;width:100%;he
 <section class="v2-sec" id="jobs">
 <div class="v2-in">
 <div class="v2-head"><span class="v2-kick">Your five habits, Zoe</span><h2 class="v2-h2">Five habits that make the card pay.</h2></div>
-<div class="sg-jobs">
-<div class="glass sg-job" style="--c:#38BDF8"><span class="num" aria-hidden="true">1</span><span class="orb" style="color:#38BDF8"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M19 8v6M16 11h6"/></svg></span><b>Invite every coffee customer</b><span>Ask everyone who buys a coffee to join. No one leaves without the offer.</span></div>
-<div class="glass sg-job" style="--c:#9E8BFF"><span class="num" aria-hidden="true">2</span><span class="orb" style="color:#9E8BFF"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><b>Stamp every coffee</b><span>Every qualifying coffee gets its stamp. A missed stamp is a lost reason to come back.</span></div>
-<div class="glass sg-job" style="--c:#38BDF8"><span class="num" aria-hidden="true">3</span><span class="orb" style="color:#7FCFEF"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><b>Watch the 30-day return</b><span>How many of your new members buy again within 30 days?</span></div>
-<div class="glass sg-job" style="--c:#FFE81F"><span class="num" aria-hidden="true">4</span><span class="orb" style="color:#FFE81F"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3zM12 7v13M3 12h18M12 7S10.5 3 8 3a2 2 0 000 4h4zm0 0s1.5-4 4-4a2 2 0 010 4h-4z"/></svg></span><b>Count the free coffees</b><span>How many of your customers fill all 10 stamps and claim their free coffee?</span></div>
-<div class="glass sg-job" style="--c:#9E8BFF"><span class="num" aria-hidden="true">5</span><span class="orb" style="color:#C9BCFF"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg></span><b>Keep them going after the reward</b><span>A free coffee is not the end. Start them on their next card right there at the till.</span></div>
+<div class="hbE" data-hbe><div class="hbE-tabs" role="tablist"><button type="button" role="tab" class="hbE-tab on" data-i="0" style="--c:#38BDF8"><span class="hbE-n">1</span><b>Invite every coffee customer</b><span class="hbE-p"><i></i></span></button><button type="button" role="tab" class="hbE-tab" data-i="1" style="--c:#9E8BFF"><span class="hbE-n">2</span><b>Stamp every coffee</b><span class="hbE-p"><i></i></span></button><button type="button" role="tab" class="hbE-tab" data-i="2" style="--c:#7FCFEF"><span class="hbE-n">3</span><b>Watch the 30-day return</b><span class="hbE-p"><i></i></span></button><button type="button" role="tab" class="hbE-tab" data-i="3" style="--c:#FFE81F"><span class="hbE-n">4</span><b>Count the free coffees</b><span class="hbE-p"><i></i></span></button><button type="button" role="tab" class="hbE-tab" data-i="4" style="--c:#C9BCFF"><span class="hbE-n">5</span><b>Keep them going after the reward</b><span class="hbE-p"><i></i></span></button></div><div class="glass hbE-panel"><div role="tabpanel" class="hbE-pane on" data-p="0" style="--c:#38BDF8"><div class="hbE-top"><span class="orb big" style="color:#38BDF8"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M19 8v6M16 11h6"/></svg></span><div><span class="hbE-k" style="color:#38BDF8">Habit 1 · At the till</span><h3>Invite every coffee customer</h3></div></div><p class="hbE-d">Ask everyone who buys a coffee to join. No one leaves without the offer.</p><div class="hbE-say"><small>Say this</small><p>“Would you like a free coffee on us? Scan here, it takes 10 seconds.”</p></div><div class="hbE-foot"><div><small>Why it matters</small><span>Every customer you don't invite is a regular you'll never get.</span></div><div class="hbE-tg"><em style="color:#38BDF8">80%</em><small>of coffee customers invited</small></div></div></div><div role="tabpanel" class="hbE-pane" data-p="1" style="--c:#9E8BFF"><div class="hbE-top"><span class="orb big" style="color:#9E8BFF"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><div><span class="hbE-k" style="color:#9E8BFF">Habit 2 · At the till</span><h3>Stamp every coffee</h3></div></div><p class="hbE-d">Every qualifying coffee gets its stamp. A missed stamp is a lost reason to come back.</p><div class="hbE-say"><small>Say this</small><p>“Can I stamp your card?” Every coffee, every time.</p></div><div class="hbE-foot"><div><small>Why it matters</small><span>A missed stamp makes the free coffee feel further away.</span></div><div class="hbE-tg"><em style="color:#9E8BFF">90%+</em><small>of coffees stamped</small></div></div></div><div role="tabpanel" class="hbE-pane" data-p="2" style="--c:#7FCFEF"><div class="hbE-top"><span class="orb big" style="color:#7FCFEF"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><div><span class="hbE-k" style="color:#7FCFEF">Habit 3 · Each week</span><h3>Watch the 30-day return</h3></div></div><p class="hbE-d">How many of your new members buy again within 30 days?</p><div class="hbE-say"><small>Do this</small><p>Open the dashboard: who joined last month, and who came back?</p></div><div class="hbE-foot"><div><small>Why it matters</small><span>This is the number that tells you the card is working.</span></div><div class="hbE-tg"><em style="color:#7FCFEF">30%</em><small>come back within 30 days</small></div></div></div><div role="tabpanel" class="hbE-pane" data-p="3" style="--c:#FFE81F"><div class="hbE-top"><span class="orb big" style="color:#FFE81F"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3zM12 7v13M3 12h18M12 7S10.5 3 8 3a2 2 0 000 4h4zm0 0s1.5-4 4-4a2 2 0 010 4h-4z"/></svg></span><div><span class="hbE-k" style="color:#FFE81F">Habit 4 · Each week</span><h3>Count the free coffees</h3></div></div><p class="hbE-d">How many of your customers fill all 10 stamps and claim their free coffee?</p><div class="hbE-say"><small>Do this</small><p>Count the free coffees claimed this week. Each one is a regular.</p></div><div class="hbE-foot"><div><small>Why it matters</small><span>Each free coffee means someone came back ten times.</span></div><div class="hbE-tg"><em style="color:#FFE81F">20%</em><small>fill all 10 stamps in 90 days</small></div></div></div><div role="tabpanel" class="hbE-pane" data-p="4" style="--c:#C9BCFF"><div class="hbE-top"><span class="orb big" style="color:#C9BCFF"><svg class="neon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg></span><div><span class="hbE-k" style="color:#C9BCFF">Habit 5 · At the till</span><h3>Keep them going after the reward</h3></div></div><p class="hbE-d">A free coffee is not the end. Start them on their next card right there at the till.</p><div class="hbE-say"><small>Say this</small><p>“Here's your free one, and here's stamp one on your next card.”</p></div><div class="hbE-foot"><div><small>Why it matters</small><span>The best regulars are on their second and third card.</span></div><div class="hbE-tg"><em style="color:#C9BCFF">↑</em><small>more repeat sales than before</small></div></div></div></div>
 </div>
 </div>
 </section>
@@ -728,6 +745,13 @@ document.querySelectorAll('[data-jx]').forEach(function(box){
   rows.forEach(function(r){r.addEventListener('mouseenter',function(){hold=true;set(+r.getAttribute('data-j'))});r.addEventListener('mouseleave',function(){hold=false});r.addEventListener('click',function(){set(+r.getAttribute('data-j'))});});
   if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setInterval(function(){if(!hold&&!document.hidden)set((i+1)%6)},2600);
 });
+/* Five habits spotlight */
+(function(){const w=document.querySelector('[data-hbe]');if(!w)return;const tabs=[...w.querySelectorAll('.hbE-tab')],panes=[...w.querySelectorAll('.hbE-pane')];let i=0,t;
+ function go(k){i=k;tabs.forEach((x,j)=>{x.classList.toggle('on',j===k);x.setAttribute('aria-selected',j===k)});panes.forEach((x,j)=>x.classList.toggle('on',j===k));const p=tabs[k].querySelector('.hbE-p i');p.style.animation='none';p.offsetWidth;p.style.animation='';}
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function run(){clearInterval(t);if(still)return;t=setInterval(()=>{if(!w.classList.contains('hold'))go((i+1)%tabs.length)},5000)}
+ tabs.forEach((x,j)=>x.addEventListener('click',()=>{go(j);run()}));
+ w.addEventListener('mouseenter',()=>w.classList.add('hold'));w.addEventListener('mouseleave',()=>w.classList.remove('hold'));run();})();
 </script>
 </body>
 </html>
