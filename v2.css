@@ -580,3 +580,8 @@ header>div{max-width:1280px!important}
   header .portal-m~.menu-btn{margin-left:-10px}
 }
 @media (max-width:420px){header>div>a:first-child img{width:172px;height:auto}}
+/* home hero cafe photo (16 Dec) */
+.hx-photo{position:relative;isolation:isolate;overflow:hidden}
+.hx-photo::before{content:"";position:absolute;inset:0;z-index:-2;background:url(media/hero-cafe.jpg) 60% 35%/cover no-repeat}
+.hx-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,5,13,.94) 0%,rgba(3,5,13,.82) 42%,rgba(3,5,13,.55) 100%),linear-gradient(180deg,rgba(3,5,13,.35) 0%,rgba(3,5,13,0) 25%,rgba(3,5,13,0) 70%,#03050D 100%)}
+@media (max-width:900px){.hx-photo::after{background:linear-gradient(180deg,rgba(3,5,13,.8) 0%,rgba(3,5,13,.86) 60%,#03050D 100%)}}
