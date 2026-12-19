@@ -108,6 +108,8 @@ td+td,th+th{text-align:center}
 .mw-body svg{flex:none;filter:drop-shadow(0 0 6px currentColor)}
 .mw-body h3{margin:0;font-size:13px;font-weight:700;line-height:1.25;color:#EAF3FF}
 .mw-body p{margin:2px 0 0;font-size:12px;color:#A9BDDF}
+.mw-shop{position:relative}.mw-link{color:inherit;text-decoration:none}.mw-link::after{content:"";position:absolute;inset:0;z-index:1}.mw-link:focus-visible{outline:none}.mw-shop:has(.mw-link:focus-visible){outline:2px solid #9E8BFF;outline-offset:2px}
+.mw-shop:has(.mw-link):hover,.mw-shop:has(.mw-link:focus-visible){animation:none;opacity:1;border-color:rgba(158,139,255,.75);box-shadow:0 0 22px rgba(158,139,255,.28)}
 .mw-hall{position:relative;height:150px;border-radius:18px;background:repeating-linear-gradient(90deg,rgba(120,170,235,.07) 0 60px,rgba(120,170,235,.03) 60px 120px);border:1px dashed rgba(120,170,235,.25);overflow:hidden}
 .mw-line{position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,rgba(90,168,255,.6) 0 14px,transparent 14px 28px)}
 .mw-walker{position:absolute;top:50%;margin-top:-44px;width:64px;left:0;animation:mw-walk 10s linear infinite}
